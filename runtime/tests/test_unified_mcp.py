@@ -42,9 +42,11 @@ class UnifiedTest(unittest.TestCase):
         finally:server.shutdown();server.server_close();thread.join()
     def test_no_legacy_route(self):
         root=Path(__file__).resolve().parents[2]
-        routes=json.loads((root/"vercel.json").read_text())["rewrites"]
-        self.assertEqual([r["source"] for r in routes[:2]],["/mcp","/.well-known/oauth-protected-resource/mcp"])
-        self.assertEqual({r["source"]:r["destination"] for r in routes[2:]},{"/api/mcp":"/aent-endpoint-not-found","/api/oauth_metadata":"/aent-endpoint-not-found"})
+        routes=json.loads((root/"vercel.json").read_text())["routes"]
+        self.assertEqual(routes[1],{"src":"^/api/(mcp|oauth_metadata)/?$","status":404})
+        self.assertEqual(routes[2],{"src":"^/mcp$","dest":"/api/mcp"})
+        self.assertEqual(routes[3]["dest"],"/api/oauth_metadata")
+        self.assertFalse(any("enterprise/mcp" in r.get("src","") for r in routes))
         self.assertFalse((root/"api/enterprise.py").exists())
 
 class TenantBoundaryTest(unittest.TestCase):
