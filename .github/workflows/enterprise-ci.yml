@@ -14,5 +14,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Install pinned runtime dependencies
+        run: python3 -m pip install -r requirements.txt
       - name: Public data guard, offline regression and replay
         run: bash ci.sh
+      - name: Build OAuth workspace UI
+        run: npm ci --no-audit --no-fund && npm run build

@@ -14,7 +14,7 @@ def rpc(message,auth=None):
     try:
         if method=="initialize":
             version=params.get("protocolVersion")
-            result={"protocolVersion":version if version in VERSIONS else "2025-11-25","capabilities":{"tools":{"listChanged":False}},"serverInfo":{"name":"agent-ready-enterprise","version":"0.1.0"},"instructions":"Public candidate methods and authorized synthetic trials only. No customer data or model API."}
+            result={"protocolVersion":version if version in VERSIONS else "2025-11-25","capabilities":{"tools":{"listChanged":False}},"serverInfo":{"name":"agent-ready-enterprise","version":"0.1.1"},"instructions":"Public candidate methods and authorized synthetic trials only. No customer data or model API."}
         elif method=="ping":result={}
         elif method=="tools/list":result={"tools":TOOLS}
         elif method=="tools/call":

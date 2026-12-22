@@ -18,6 +18,8 @@ CREATE TABLE IF NOT EXISTS aent_enterprise_events (
  revision integer NOT NULL, subject text NOT NULL, operation text NOT NULL, created_at timestamptz DEFAULT now(),
  UNIQUE(project_id,revision)
 );
+-- Neon default privileges can grant CRUD on newly created tables; narrow explicitly.
+REVOKE ALL PRIVILEGES ON aent_enterprise_members,aent_enterprise_authorizations,aent_enterprise_events,aent_enterprise_projects FROM aent_runtime;
 GRANT SELECT ON aent_enterprise_members,aent_enterprise_authorizations TO aent_runtime;
 GRANT SELECT,INSERT ON aent_enterprise_projects TO aent_runtime;
 GRANT UPDATE(revision,state) ON aent_enterprise_projects TO aent_runtime;

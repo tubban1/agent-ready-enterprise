@@ -24,6 +24,13 @@ class ServiceTest(unittest.TestCase):
     def test_revision_and_enum(self):
         with self.assertRaises(ValueError):validate_args("start_trial",{"case_id":"REAL"})
         with self.assertRaises(ValueError):validate_args("draft_read",{"trial_id":"foo","revision":True})
+    def test_final_schema_declares_decisions(self):
+        schema=next(t["inputSchema"]["properties"]["final"] for t in TOOLS if t["name"]=="submit_trial")
+        self.assertEqual(schema["properties"]["claim"]["type"],"boolean")
+        self.assertIn("HUMAN_REVIEW",schema["properties"]["decision"]["enum"])
+        for final in [{"decision":"DRAFT","claim":True},{"decision":"HOLD","claim":"TRUE"}]:
+            with self.assertRaises(ValueError):validate_args("submit_trial",{"trial_id":"test","revision":1,"final":final})
+        validate_args("submit_trial",{"trial_id":"test","revision":1,"final":{"decision":"HOLD","claim":False,"stock":None}})
     def test_case_replay(self):
         a=scenario("RFQ-01",[{"action":"price.read"}]);self.assertEqual(len(a.transcript()["events"]),1)
 if __name__=="__main__":unittest.main()

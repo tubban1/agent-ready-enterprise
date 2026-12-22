@@ -23,7 +23,7 @@ resources, so the existing synthetic research credentials cannot access enterpri
    submission, review acceptance, and project readback. This is not WORM storage or proof of evidence authenticity.
 
 ## Deployment
-Apply deploy/enterprise-schema.sql using the owner role. The shared restricted deployment role
+Apply deploy/enterprise-schema.sql using the owner role. The migration explicitly revokes default table grants before assigning least-privilege access. The shared restricted deployment role
 gets only the explicitly granted permissions. For production separation, use a dedicated runtime
 role and separate customer environments rather than the shared research role. Verify tenant isolation
 with a negative cross-tenant test before onboarding any customer.

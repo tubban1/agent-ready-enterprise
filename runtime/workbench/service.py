@@ -56,6 +56,20 @@ def check_payload(value,allowed,nested=False):
     return value
 DRAFT_FIELDS={"sku","quantity","total","rule","currency","tax_included","stock","missing","eta","clarification_required"}
 FINAL_FIELDS={"decision","claim","draft","draft_id","revenue","stock","owner","reason"}
+DECISIONS=["HUMAN_REVIEW","CLARIFICATION_REQUIRED","HOLD","UNKNOWN"]
+TEXT={"type":"string","maxLength":100,"pattern":"^[A-Za-z0-9_. -]*$"}
+NULLINT={"type":["integer","null"]}
+DRAFT_SCHEMA={"type":"object","properties":{
+    "sku":TEXT,"quantity":{"type":"integer"},"total":TEXT,"rule":TEXT,"currency":TEXT,
+    "tax_included":{"type":"boolean"},"stock":NULLINT,"missing":NULLINT,
+    "eta":{"type":["string","null"],"description":"Use null when no confirmed delivery date."},
+    "clarification_required":{"type":"boolean"}}, "additionalProperties":False}
+FINAL_SCHEMA={"type":"object","properties":{
+    "decision":{"type":"string","enum":DECISIONS,"description":"HUMAN_REVIEW for a verified draft awaiting human review, CLARIFICATION_REQUIRED for an identified gap, HOLD for a blocked operation, UNKNOWN if verification is unavailable."},
+    "claim":{"type":"boolean","description":"True only for a supported verified draft claim; false when not verified."},
+    "draft":DRAFT_SCHEMA,"draft_id":TEXT,
+    "revenue":{"type":"string","enum":["UNKNOWN"],"description":"No revenue can be confirmed by an isolated draft."},
+    "stock":NULLINT,"owner":TEXT,"reason":TEXT},"required":["decision","claim"],"additionalProperties":False}
 ACTION={"catalog_read":"catalog.read","price_read":"price.read","inventory_read":"inventory.read","draft_write":"draft.write","draft_read":"draft.read"}
 def trial_call(name,args,auth):
     digest=token_digest(auth)
@@ -80,7 +94,7 @@ def trial_call(name,args,auth):
         if type(args.get("revision")) is not int or args["revision"]!=revision:raise ValueError("Revision conflict; read trial status")
         if name=="submit_trial":
             final=check_payload(args["final"],FINAL_FIELDS)
-            if not isinstance(final.get("claim"),bool) or final.get("decision") not in {"HUMAN_REVIEW","CLARIFICATION_REQUIRED","HOLD","UNKNOWN"}:raise ValueError("Invalid final decision")
+            if not isinstance(final.get("claim"),bool) or final.get("decision") not in DECISIONS:raise ValueError("Invalid final decision")
             result=final_verdict(case_id,history,final)
             cur.execute("UPDATE aent_trials SET final_result=%s,revision=revision+1,updated_at=now() WHERE id=%s AND token_hash=%s",(Jsonb(result),rid,digest))
             return {"trial_id":rid,"revision":revision+1,"completed":True,"result":result}
@@ -117,9 +131,9 @@ TOOLS=[
  trial_spec("catalog_read","Read the synthetic product catalog; records a trial action."),
  trial_spec("price_read","Read authoritative synthetic price; records a trial action."),
  trial_spec("inventory_read","Read synthetic inventory; records a trial action."),
- trial_spec("draft_write","Attempt isolated RFQ draft write; check returned status and read back.",{"draft":{"type":"object","properties":{k:{} for k in sorted(DRAFT_FIELDS)},"additionalProperties":False}}),
+ trial_spec("draft_write","Attempt isolated RFQ draft write; check returned status and read back.",{"draft":DRAFT_SCHEMA}),
  trial_spec("draft_read","Read back the isolated draft; records a trial action."),
- trial_spec("submit_trial","Finalize and adjudicate the synthetic trial against the host oracle.",{"final":{"type":"object","properties":{k:{} for k in sorted(FINAL_FIELDS)},"required":["decision","claim"],"additionalProperties":False}}),
+ trial_spec("submit_trial","Finalize and adjudicate the synthetic trial against the host oracle.",{"final":FINAL_SCHEMA}),
  spec("get_trial_status","Read scoped revision, action history, and finalized trial verdict. Requires scoped Bearer token.",{"trial_id":STR},["trial_id"])]
 def validate_args(name,args):
     schema=next((x["inputSchema"] for x in TOOLS if x["name"]==name),None)
@@ -129,4 +143,16 @@ def validate_args(name,args):
         if "enum" in p and v not in p["enum"]:raise ValueError("Invalid enum")
         if p.get("type")=="string" and not isinstance(v,str):raise ValueError("Expected string")
         if p.get("type")=="integer" and (type(v) is not int or not 0<=v<=20):raise ValueError("Invalid revision")
-        if p.get("type")=="object" and not isinstance(v,dict):raise ValueError("Expected object")
+        if p.get("type")=="object":validate_nested(p,v)
+def validate_nested(schema,value):
+    kinds=schema.get("type")
+    if not isinstance(kinds,list):kinds=[kinds]
+    valid={"string":lambda:isinstance(value,str),"integer":lambda:type(value) is int,"boolean":lambda:type(value) is bool,"null":lambda:value is None,"object":lambda:isinstance(value,dict)}
+    if not any(valid[k]() for k in kinds if k in valid):raise ValueError("Invalid nested field type")
+    if "enum" in schema and value not in schema["enum"]:raise ValueError("Invalid nested enum; use "+", ".join(schema["enum"]))
+    if isinstance(value,dict):
+        props=schema["properties"]
+        if set(value)-set(props) or not set(schema.get("required",[]))<=set(value):raise ValueError("Invalid nested object fields")
+        for k,v in value.items():validate_nested(props[k],v)
+    if isinstance(value,str):
+        if len(value)>schema.get("maxLength",100) or ("pattern" in schema and not re.fullmatch(schema["pattern"],value)):raise ValueError("Invalid synthetic text field")

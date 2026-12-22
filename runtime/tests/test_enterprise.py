@@ -19,3 +19,22 @@ class EnterpriseTest(unittest.TestCase):
     def test_unrelated_evidence(self):
         e=self.evidence()
         with self.assertRaises(ValueError):transition(self.s,"IMPLEMENTER","charlie","submit_task",{"task_id":self.task,"evidence_ids":[e]})
+
+class AccessTokenTest(unittest.TestCase):
+    def test_signature_audience_issuer_expiry(self):
+        import os,time,jwt
+        from unittest.mock import patch
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+        from types import SimpleNamespace
+        from workbench.enterprise import authenticate,RESOURCE
+        key=Ed25519PrivateKey.generate()
+        issuer="https://issuer.example.invalid/auth"
+        base={"iss":issuer,"aud":RESOURCE,"sub":"synthetic-subject","scope":"openid","exp":int(time.time())+60}
+        with patch.dict(os.environ,{"ENTERPRISE_OAUTH_ISSUER":issuer,"ENTERPRISE_OAUTH_JWKS":issuer+"/jwks"}),patch("jwt.PyJWKClient") as jwks:
+            jwks.return_value.get_signing_key_from_jwt.return_value=SimpleNamespace(key=key.public_key())
+            def header(claims,k=key):return "Bearer "+jwt.encode(claims,k,algorithm="EdDSA")
+            self.assertEqual(authenticate(header(base)),"synthetic-subject")
+            for changed in [{"iss":"https://other.invalid"},{"aud":"https://aent.world2.co/mcp"},{"exp":0},{"scope":"profile"}]:
+                with self.assertRaises(PermissionError):authenticate(header({**base,**changed}))
+            with self.assertRaises(PermissionError):authenticate(header(base,Ed25519PrivateKey.generate()))
+            with self.assertRaises(PermissionError):authenticate(None)
