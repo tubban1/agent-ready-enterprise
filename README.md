@@ -57,3 +57,7 @@ Open `http://127.0.0.1:8765`. Private local evidence metadata, 20 candidate crit
 ### P2.1 — activation and proposed MCP boundary
 
 [Model preflight / fail-closed batch and pilot activation gates](docs/pilot/P2-workbench-and-enrollment.md#activation-gates-p21). [ADR-002 proposed independent AEnt MCP service](architecture/ADR-002-mcp-service-boundary.md). No MCP deployment or real enterprise/model result is implied.
+
+### P3 — Agent-native service
+
+See [public service and synthetic trial authorization](docs/pilot/P3-agent-native-service.md). Public Web catalog and Streamable HTTP MCP expose five public methods plus eight independently declared, scoped synthetic trial tools. No internal model API. Deployment config is independent; authorized real enterprise data is not accepted online in this release.
