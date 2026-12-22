@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+private/
+local-results/
+.env
+# Customer-controlled records must live outside this repository.
+customer-data/
+client-data/
+raw-evidence/
+employee-data/
+credentials/
+secrets/
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.parquet
+*.xlsx
+*.csv

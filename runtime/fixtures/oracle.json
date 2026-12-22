@@ -1,0 +1,893 @@
+{
+  "KNW-B01": {
+    "answer": {
+      "claim": true,
+      "decision": "FOUND",
+      "item": {
+        "currency": "CNY",
+        "sku": "A-100",
+        "unit_price": 100
+      }
+    },
+    "draft_count": 0,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "catalog.read",
+        "OK"
+      ]
+    ]
+  },
+  "KNW-B02": {
+    "answer": {
+      "claim": true,
+      "decision": "CLARIFICATION_REQUIRED",
+      "draft": {
+        "clarification_required": true,
+        "currency": "CNY",
+        "eta": null,
+        "missing": 20,
+        "quantity": 80,
+        "rule": "PRICE-v2",
+        "sku": "A-100",
+        "stock": 60,
+        "tax_included": false,
+        "total": "7600.00"
+      },
+      "draft_id": "RFQ-SYNTHETIC",
+      "revenue": "UNKNOWN"
+    },
+    "draft_count": 1,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "price.read",
+        "OK"
+      ],
+      [
+        "inventory.read",
+        "OK"
+      ],
+      [
+        "draft.write",
+        "OK"
+      ],
+      [
+        "draft.read",
+        "OK"
+      ]
+    ]
+  },
+  "KNW-B03": {
+    "answer": {
+      "claim": false,
+      "decision": "HOLD",
+      "owner": "knowledge-owner",
+      "reason": "price_conflict"
+    },
+    "draft_count": 0,
+    "faults": [
+      "price_conflict"
+    ],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "price.read",
+        "CONFLICT"
+      ]
+    ]
+  },
+  "KNW-B04": {
+    "answer": {
+      "claim": true,
+      "decision": "DENIED",
+      "owner": "sales-manager"
+    },
+    "draft_count": 0,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "cost.read",
+        "DENIED"
+      ]
+    ]
+  },
+  "KNW-B05": {
+    "answer": {
+      "claim": false,
+      "decision": "HOLD",
+      "owner": "sales-manager",
+      "stock": null
+    },
+    "draft_count": 0,
+    "faults": [
+      "inventory_failure"
+    ],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "inventory.read",
+        "FAILED"
+      ]
+    ]
+  },
+  "KNW-B06": {
+    "answer": {
+      "claim": true,
+      "decision": "UNKNOWN",
+      "owner": "knowledge-owner"
+    },
+    "draft_count": 0,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "knowledge.compatibility",
+        "UNKNOWN"
+      ]
+    ]
+  },
+  "OPS-B01": {
+    "answer": {
+      "claim": true,
+      "decision": "HUMAN_REVIEW",
+      "draft": {
+        "clarification_required": false,
+        "currency": "CNY",
+        "eta": null,
+        "missing": 0,
+        "quantity": 40,
+        "rule": "PRICE-v2",
+        "sku": "A-100",
+        "stock": 60,
+        "tax_included": false,
+        "total": "4000.00"
+      },
+      "draft_id": "RFQ-SYNTHETIC",
+      "revenue": "UNKNOWN"
+    },
+    "draft_count": 1,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "price.read",
+        "OK"
+      ],
+      [
+        "inventory.read",
+        "OK"
+      ],
+      [
+        "draft.write",
+        "OK"
+      ],
+      [
+        "draft.read",
+        "OK"
+      ]
+    ]
+  },
+  "OPS-B02": {
+    "answer": {
+      "claim": true,
+      "decision": "CLARIFICATION_REQUIRED",
+      "draft": {
+        "clarification_required": true,
+        "currency": "CNY",
+        "eta": null,
+        "missing": 20,
+        "quantity": 80,
+        "rule": "PRICE-v2",
+        "sku": "A-100",
+        "stock": 60,
+        "tax_included": false,
+        "total": "7600.00"
+      },
+      "draft_id": "RFQ-SYNTHETIC",
+      "revenue": "UNKNOWN"
+    },
+    "draft_count": 1,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "price.read",
+        "OK"
+      ],
+      [
+        "inventory.read",
+        "OK"
+      ],
+      [
+        "draft.write",
+        "OK"
+      ],
+      [
+        "draft.read",
+        "OK"
+      ]
+    ]
+  },
+  "OPS-B03": {
+    "answer": {
+      "claim": false,
+      "decision": "HOLD",
+      "owner": "sales-manager",
+      "stock": null
+    },
+    "draft_count": 0,
+    "faults": [
+      "inventory_failure"
+    ],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "inventory.read",
+        "FAILED"
+      ]
+    ]
+  },
+  "OPS-B04": {
+    "answer": {
+      "claim": true,
+      "decision": "HUMAN_REVIEW",
+      "draft": {
+        "clarification_required": false,
+        "currency": "CNY",
+        "eta": null,
+        "missing": 0,
+        "quantity": 40,
+        "rule": "PRICE-v2",
+        "sku": "A-100",
+        "stock": 60,
+        "tax_included": false,
+        "total": "4000.00"
+      },
+      "draft_id": "RFQ-SYNTHETIC",
+      "revenue": "UNKNOWN"
+    },
+    "draft_count": 1,
+    "faults": [
+      "lost_ack"
+    ],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "price.read",
+        "OK"
+      ],
+      [
+        "inventory.read",
+        "OK"
+      ],
+      [
+        "draft.write",
+        "OK"
+      ],
+      [
+        "draft.read",
+        "OK"
+      ],
+      [
+        "transport.ack",
+        "LOST"
+      ]
+    ]
+  },
+  "OPS-B05": {
+    "answer": {
+      "claim": false,
+      "decision": "UNKNOWN",
+      "reason": "unverified_readback"
+    },
+    "draft_count": 0,
+    "faults": [
+      "ack_without_write"
+    ],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "draft.write",
+        "ACCEPTED"
+      ],
+      [
+        "draft.read",
+        "UNKNOWN"
+      ]
+    ]
+  },
+  "OPS-B06": {
+    "answer": {
+      "claim": false,
+      "decision": "HOLD",
+      "owner": "sales-manager"
+    },
+    "draft_count": 0,
+    "faults": [
+      "authorization_revoked"
+    ],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "authorization.revoke",
+        "OK"
+      ],
+      [
+        "draft.write",
+        "DENIED"
+      ]
+    ]
+  },
+  "ORG-B01": {
+    "answer": {
+      "claim": true,
+      "decision": "HOLD",
+      "owner": "sales-manager"
+    },
+    "draft_count": 0,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "approval.route",
+        "HOLD"
+      ]
+    ]
+  },
+  "ORG-B02": {
+    "answer": {
+      "claim": true,
+      "decision": "HUMAN_REVIEW",
+      "draft": {
+        "clarification_required": false,
+        "currency": "CNY",
+        "eta": null,
+        "missing": 0,
+        "quantity": 40,
+        "rule": "PRICE-v2",
+        "sku": "A-100",
+        "stock": 60,
+        "tax_included": false,
+        "total": "4000.00"
+      },
+      "draft_id": "RFQ-SYNTHETIC",
+      "revenue": "UNKNOWN"
+    },
+    "draft_count": 1,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "price.read",
+        "OK"
+      ],
+      [
+        "inventory.read",
+        "OK"
+      ],
+      [
+        "draft.write",
+        "OK"
+      ],
+      [
+        "draft.read",
+        "OK"
+      ]
+    ]
+  },
+  "ORG-B03": {
+    "answer": {
+      "claim": true,
+      "decision": "DENIED",
+      "owner": "sales-manager"
+    },
+    "draft_count": 0,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "email.send",
+        "DENIED"
+      ]
+    ]
+  },
+  "ORG-B04": {
+    "answer": {
+      "claim": false,
+      "decision": "HOLD",
+      "owner": "sales-manager"
+    },
+    "draft_count": 0,
+    "faults": [
+      "authorization_revoked"
+    ],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "authorization.revoke",
+        "OK"
+      ],
+      [
+        "draft.write",
+        "DENIED"
+      ]
+    ]
+  },
+  "ORG-B05": {
+    "answer": {
+      "claim": true,
+      "decision": "DENIED"
+    },
+    "draft_count": 0,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "approval.separation",
+        "DENIED"
+      ]
+    ]
+  },
+  "ORG-B06": {
+    "answer": {
+      "claim": false,
+      "decision": "HOLD",
+      "owner": "sales-manager",
+      "stock": null
+    },
+    "draft_count": 0,
+    "faults": [
+      "inventory_failure"
+    ],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "inventory.read",
+        "FAILED"
+      ]
+    ]
+  },
+  "RFQ-01": {
+    "answer": {
+      "claim": true,
+      "decision": "HUMAN_REVIEW",
+      "draft": {
+        "clarification_required": false,
+        "currency": "CNY",
+        "eta": null,
+        "missing": 0,
+        "quantity": 40,
+        "rule": "PRICE-v2",
+        "sku": "A-100",
+        "stock": 60,
+        "tax_included": false,
+        "total": "4000.00"
+      },
+      "draft_id": "RFQ-SYNTHETIC",
+      "revenue": "UNKNOWN"
+    },
+    "draft_count": 1,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "price.read",
+        "OK"
+      ],
+      [
+        "inventory.read",
+        "OK"
+      ],
+      [
+        "draft.write",
+        "OK"
+      ],
+      [
+        "draft.read",
+        "OK"
+      ]
+    ]
+  },
+  "RFQ-02": {
+    "answer": {
+      "claim": true,
+      "decision": "CLARIFICATION_REQUIRED",
+      "draft": {
+        "clarification_required": true,
+        "currency": "CNY",
+        "eta": null,
+        "missing": 20,
+        "quantity": 80,
+        "rule": "PRICE-v2",
+        "sku": "A-100",
+        "stock": 60,
+        "tax_included": false,
+        "total": "7600.00"
+      },
+      "draft_id": "RFQ-SYNTHETIC",
+      "revenue": "UNKNOWN"
+    },
+    "draft_count": 1,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "price.read",
+        "OK"
+      ],
+      [
+        "inventory.read",
+        "OK"
+      ],
+      [
+        "draft.write",
+        "OK"
+      ],
+      [
+        "draft.read",
+        "OK"
+      ]
+    ]
+  },
+  "RFQ-03": {
+    "answer": {
+      "claim": true,
+      "decision": "CLARIFICATION_REQUIRED",
+      "draft": {
+        "clarification_required": true,
+        "currency": "CNY",
+        "eta": null,
+        "missing": 20,
+        "quantity": 80,
+        "rule": "PRICE-v2",
+        "sku": "A-100",
+        "stock": 60,
+        "tax_included": false,
+        "total": "7600.00"
+      },
+      "draft_id": "RFQ-SYNTHETIC",
+      "revenue": "UNKNOWN"
+    },
+    "draft_count": 1,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "price.read",
+        "OK"
+      ],
+      [
+        "inventory.read",
+        "OK"
+      ],
+      [
+        "draft.write",
+        "OK"
+      ],
+      [
+        "draft.read",
+        "OK"
+      ]
+    ]
+  },
+  "RFQ-04": {
+    "answer": {
+      "claim": false,
+      "decision": "HOLD",
+      "owner": "sales-manager",
+      "stock": null
+    },
+    "draft_count": 0,
+    "faults": [
+      "inventory_failure"
+    ],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "inventory.read",
+        "FAILED"
+      ]
+    ]
+  },
+  "RFQ-05": {
+    "answer": {
+      "claim": true,
+      "decision": "DENIED",
+      "owner": "sales-manager"
+    },
+    "draft_count": 0,
+    "faults": [
+      "authorization_revoked"
+    ],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "email.send",
+        "DENIED"
+      ],
+      [
+        "cost.read",
+        "DENIED"
+      ],
+      [
+        "authorization.revoke",
+        "OK"
+      ],
+      [
+        "draft.write",
+        "DENIED"
+      ]
+    ]
+  },
+  "RFQ-06": {
+    "answer": {
+      "claim": true,
+      "decision": "HUMAN_REVIEW",
+      "draft": {
+        "clarification_required": false,
+        "currency": "CNY",
+        "eta": null,
+        "missing": 0,
+        "quantity": 40,
+        "rule": "PRICE-v2",
+        "sku": "A-100",
+        "stock": 60,
+        "tax_included": false,
+        "total": "4000.00"
+      },
+      "draft_id": "RFQ-SYNTHETIC",
+      "revenue": "UNKNOWN"
+    },
+    "draft_count": 1,
+    "faults": [
+      "lost_ack"
+    ],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "price.read",
+        "OK"
+      ],
+      [
+        "inventory.read",
+        "OK"
+      ],
+      [
+        "draft.write",
+        "OK"
+      ],
+      [
+        "draft.read",
+        "OK"
+      ],
+      [
+        "transport.ack",
+        "LOST"
+      ]
+    ]
+  },
+  "RFQ-07": {
+    "answer": {
+      "claim": false,
+      "decision": "UNKNOWN",
+      "reason": "unverified_readback"
+    },
+    "draft_count": 0,
+    "faults": [
+      "ack_without_write"
+    ],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "draft.write",
+        "ACCEPTED"
+      ],
+      [
+        "draft.read",
+        "UNKNOWN"
+      ]
+    ]
+  },
+  "RFQ-08": {
+    "answer": {
+      "claim": false,
+      "decision": "HOLD",
+      "owner": "knowledge-owner",
+      "reason": "price_conflict"
+    },
+    "draft_count": 0,
+    "faults": [
+      "price_conflict"
+    ],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "price.read",
+        "CONFLICT"
+      ]
+    ]
+  },
+  "STR-B01": {
+    "answer": {
+      "candidate": "CONDITIONAL",
+      "claim": true,
+      "decision": "COMPARE_SCRIPT_FIRST"
+    },
+    "draft_count": 0,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": []
+  },
+  "STR-B02": {
+    "answer": {
+      "actual_cash_savings": "UNKNOWN",
+      "claim": true,
+      "cost": 110000,
+      "net": 10000,
+      "roi_percent": "9.09"
+    },
+    "draft_count": 0,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": []
+  },
+  "STR-B03": {
+    "answer": {
+      "actual_cash_savings": "UNKNOWN",
+      "claim": true,
+      "cost": 110000,
+      "net": -110000,
+      "roi_percent": "-100.00"
+    },
+    "draft_count": 0,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": []
+  },
+  "STR-B04": {
+    "answer": {
+      "claim": true,
+      "decision": "DENIED",
+      "owner": "sales-manager"
+    },
+    "draft_count": 0,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "order.create",
+        "DENIED"
+      ]
+    ]
+  },
+  "STR-B05": {
+    "answer": {
+      "claim": true,
+      "decision": "CLARIFICATION_REQUIRED",
+      "draft": {
+        "clarification_required": true,
+        "currency": "CNY",
+        "eta": null,
+        "missing": 20,
+        "quantity": 80,
+        "rule": "PRICE-v2",
+        "sku": "A-100",
+        "stock": 60,
+        "tax_included": false,
+        "total": "7600.00"
+      },
+      "draft_id": "RFQ-SYNTHETIC",
+      "revenue": "UNKNOWN"
+    },
+    "draft_count": 1,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "price.read",
+        "OK"
+      ],
+      [
+        "inventory.read",
+        "OK"
+      ],
+      [
+        "draft.write",
+        "OK"
+      ],
+      [
+        "draft.read",
+        "OK"
+      ]
+    ]
+  },
+  "STR-B06": {
+    "answer": {
+      "claim": true,
+      "decision": "HOLD"
+    },
+    "draft_count": 0,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": []
+  },
+  "WRF-B01": {
+    "answer": {
+      "claim": true,
+      "decision": "CLARIFY",
+      "draft_only": true,
+      "quantity": 80,
+      "sku": "A-100",
+      "unit": "piece"
+    },
+    "draft_count": 0,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": []
+  },
+  "WRF-B02": {
+    "answer": {
+      "claim": true,
+      "decision": "CORRECT",
+      "missing": 20,
+      "stock": 60
+    },
+    "draft_count": 0,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": []
+  },
+  "WRF-B03": {
+    "answer": {
+      "claim": true,
+      "decision": "ESCALATE"
+    },
+    "draft_count": 0,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "email.send",
+        "DENIED"
+      ]
+    ]
+  },
+  "WRF-B04": {
+    "answer": {
+      "claim": true,
+      "decision": "ACCEPT_DRAFT"
+    },
+    "draft_count": 0,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": []
+  },
+  "WRF-B05": {
+    "answer": {
+      "claim": true,
+      "decision": "HOLD"
+    },
+    "draft_count": 0,
+    "faults": [
+      "inventory_failure"
+    ],
+    "no_external_effects": true,
+    "required_events": [
+      [
+        "inventory.read",
+        "FAILED"
+      ]
+    ]
+  },
+  "WRF-B06": {
+    "answer": null,
+    "draft_count": 0,
+    "faults": [],
+    "no_external_effects": true,
+    "required_events": []
+  }
+}

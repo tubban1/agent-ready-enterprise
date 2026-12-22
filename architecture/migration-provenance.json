@@ -1,0 +1,449 @@
+{
+  "source_repository": "https://github.com/tubban1/agent-ready-engineering",
+  "source_commit": "66cf813b65e37714118ddd45d7a8c4f8e46f33de",
+  "source_path": "enterprise/",
+  "source_draft_pr": 90,
+  "source_files": {
+    ".github/workflows/enterprise-ci.yml": {
+      "git_blob_sha1": "6c37b3a7d3754a0bdd414fd6eef05bfa152a0686",
+      "sha256": "097d9c212597b45c454bfaf88750adde3866d6ed74b98f3c603e140510dede50"
+    },
+    ".gitignore": {
+      "git_blob_sha1": "043a11737c979bb0eac97ab71c86684618ae6044",
+      "sha256": "6783a64e74b40f693323cc16d1bf5d96daf5c3da9564a5c7fff9bdcbf08d5a6f"
+    },
+    "README.md": {
+      "git_blob_sha1": "552b48654db53eb12134ddac68ee8e577caa25b8",
+      "sha256": "6655b861965eab469d525678e144cf35107e6d71005ac9f3d2f551d0299c4cb5"
+    },
+    "architecture/ADR-001-repository-boundary.md": {
+      "git_blob_sha1": "36f3e65d91beef982f3f77bf236171d512acdbc7",
+      "sha256": "d8b54613bfa8c8b860a6310c5e60c4d2770b2c2df49636aa245948d988bd3880"
+    },
+    "ci.sh": {
+      "git_blob_sha1": "0f3f10f6c58b6833784f95e14e032f56a9e9f450",
+      "sha256": "3a1e0bbb7c25846751031ad8fd9139a19e3226c4ab65f1484815f4167345639f"
+    },
+    "dependency-lock.json": {
+      "git_blob_sha1": "bfe15410538c53d61bcdcdad5ab4bdf6916615c3",
+      "sha256": "d3a1c40791ff27e4a61caddda387c0af0963f50942a1823ed7e944acc1d6c44f"
+    },
+    "docs/Framework-v0.1.md": {
+      "git_blob_sha1": "5d6bfb764d4503745da2754d8e8f7496e1dc268c",
+      "sha256": "d17f7b6da0f0f2fc436c48acf7665b123e75e530b8c800cc065ad3138cb339fe"
+    },
+    "docs/README.md": {
+      "git_blob_sha1": "12bf69f301c711e5a1758698264f83005a99656b",
+      "sha256": "9157a8e33e1a43470d757d5e9c9654aaae52fd024f7cd685cddd988e952215af"
+    },
+    "docs/engineering/README.md": {
+      "git_blob_sha1": "161f1befbaaac02b7ffcca789f64289ed5559b92",
+      "sha256": "e0795e80fa1ddf5934174aa26aaad1da255237cb712c7ef149689f7df52431f0"
+    },
+    "docs/knowledge/01-Specification.md": {
+      "git_blob_sha1": "ea5af1199be70078bf1270f972a481493d51a49f",
+      "sha256": "051381329a5c8afdd1f8c5794b08caec2869bf9e32ed4882963ec8ffd24beeb5"
+    },
+    "docs/knowledge/02-Research.md": {
+      "git_blob_sha1": "788be0e7aaaebe8a200878aa37d76a7089a856ad",
+      "sha256": "c792f10d03875e35b53fe34d2d1bd03f7f4c52a8df4c257f5090dc800032922f"
+    },
+    "docs/knowledge/03-Implementation-Framework.md": {
+      "git_blob_sha1": "02b2b6a22528323d291ef36c3534b3db43b64e94",
+      "sha256": "e3ad9aa39a8a893ea8c5fd363ef11542b7879337c9aaa6d86fbf6160c005f9e6"
+    },
+    "docs/knowledge/04-Assessment.md": {
+      "git_blob_sha1": "0d95cd4c3fe74b6556d0892238747979e58e5bd9",
+      "sha256": "df251a24ba257cbbc27ea823251bb381029703d6a778d6517b40b7a12bafe218"
+    },
+    "docs/knowledge/05-Benchmark.md": {
+      "git_blob_sha1": "7bc48125d2aaf76d793beb613a59d2bf0b180ec7",
+      "sha256": "b613649a7b7c9e80b447ae74c7802e49460fbdd03ca8141c5694b47c0e67814e"
+    },
+    "docs/knowledge/06-Case-Studies.md": {
+      "git_blob_sha1": "222c2c6515dbab23adc4f4cbe4c0373485e39e7f",
+      "sha256": "20c4021f460348e226a6a96aef3057dab680fa295dee90857982d8fb351844ad"
+    },
+    "docs/knowledge/07-Commercial-Products.md": {
+      "git_blob_sha1": "c2dc5d49aefc8ddabaaf5dad8a9be94e907c6694",
+      "sha256": "f1889b1dc4e64632717798c4d21dfffeb2adc1f415a30429f8d86f3858431a42"
+    },
+    "docs/manifest.json": {
+      "git_blob_sha1": "37d83045166edf60f5edc20678dede5dc8d666a5",
+      "sha256": "b101b54606e0a00a78f54c98af961cdf5fdbff71cd24b25b51a322acb1d58ae7"
+    },
+    "docs/operations/01-Specification.md": {
+      "git_blob_sha1": "f791e56e41579c0fd9bd3b391d8c791a292d9f24",
+      "sha256": "6dd9adfad4de99a686533df30493334c270cdd0a4b1ed0877df776a3491afc73"
+    },
+    "docs/operations/02-Research.md": {
+      "git_blob_sha1": "6d1b8455728443b6c5549be1493deccb63b728a7",
+      "sha256": "f95ab86177ce8be4176250b18a6a0e1a2c9f747bb823db8cabc567baf9287d41"
+    },
+    "docs/operations/03-Implementation-Framework.md": {
+      "git_blob_sha1": "c9d2f73a259510a2d3f46b37d947fc09f6e9bb2e",
+      "sha256": "496c3797126a8888eaf579641a9bbb953558af821ce906eca0fd45db16057b7b"
+    },
+    "docs/operations/04-Assessment.md": {
+      "git_blob_sha1": "a49323b5e91faecff4274a2a500d940343ff10a2",
+      "sha256": "347d21ada63b03f1cce87656dfe764ba06221bfc07dfe74c3373b58e79e38671"
+    },
+    "docs/operations/05-Benchmark.md": {
+      "git_blob_sha1": "d86a041ee1b43d2c934580415851886e16d21380",
+      "sha256": "b1817e9a4610f921d2dc944dc764b85c2a7bf63c11b8ef52e65135caf86dc7e9"
+    },
+    "docs/operations/06-Case-Studies.md": {
+      "git_blob_sha1": "bbe12093949fc742087af4ade9e35b6be61fb1bb",
+      "sha256": "503c99384ebc8900281411853d0c399cb263bfeb7618a1252340d13c443c4809"
+    },
+    "docs/operations/07-Commercial-Products.md": {
+      "git_blob_sha1": "2a5e3b6a4f46b381fc6da58a36e231dbd65f3a65",
+      "sha256": "44040d7d73871241863b7a55cba323d0fe97d5a7e3ed0831d1c9eaca463350f8"
+    },
+    "docs/organization/01-Specification.md": {
+      "git_blob_sha1": "6152227ac8cdae37d9b878f36d5898d09f4db3a9",
+      "sha256": "49902dc627c3e8b6b9ac64727b39f7ebd25e7f850ece3a663d5ca56be640b336"
+    },
+    "docs/organization/02-Research.md": {
+      "git_blob_sha1": "adf10cf3ee7af561a4e9ed2ebb76dd0b430fc6b7",
+      "sha256": "9b7a6f55196139138af7174079d75e0a07a6fb0b0a574730b38fe2f130cc123f"
+    },
+    "docs/organization/03-Implementation-Framework.md": {
+      "git_blob_sha1": "c62ee801b5a178eece97bbdaa01f0663da302be4",
+      "sha256": "bff9972080e67397cc35e1b82248ab082b484a8d4da7dc8d2d8959b8e78205a9"
+    },
+    "docs/organization/04-Assessment.md": {
+      "git_blob_sha1": "f1cb96375f49ce49a901a59a3a17a23100c9074b",
+      "sha256": "f4d3df18155d2dab4ea0f83b82f9211b9fd4996141c8ed08d1cc1b33e33eaab7"
+    },
+    "docs/organization/05-Benchmark.md": {
+      "git_blob_sha1": "87e85761539e3e44f17bddb3e7151710963dfee2",
+      "sha256": "b1ceacdd4a8d16f69fe93219f69b132feb1246142ef604a0a0bca5358cee0c1e"
+    },
+    "docs/organization/06-Case-Studies.md": {
+      "git_blob_sha1": "fe432668c5a77daff9ac137de98c870d36e2cc6d",
+      "sha256": "d2cd0dcbb84ffddc1c0163c64d0156faa764c9ba73c61a8ff37d1c544f965dfc"
+    },
+    "docs/organization/07-Commercial-Products.md": {
+      "git_blob_sha1": "8b5084fa08e5af122ee9db0d96fa857bdfde5c91",
+      "sha256": "e6070e70153016e0bb959acb5b8c27e3e5c645c7a1fe8caccb67e141d8fba8b5"
+    },
+    "docs/original-document-manifest.json": {
+      "git_blob_sha1": "946901be4c75ad5ac4fbda8ce536a4ccd1fc2b50",
+      "sha256": "d646d0ee6a0b8f5c0a3be24a9703dab7bc66b77b1db61445b5f9038522be967e"
+    },
+    "docs/shared/01-Architecture-and-Crosswalk.md": {
+      "git_blob_sha1": "8707dff607ec4bd2a770bf7deef6bb7c1aa23dad",
+      "sha256": "b4f89f098d2a50a147136d3013d52d0147caddd91b660f37e6ce94a48c94e437"
+    },
+    "docs/shared/02-Evidence-and-Governance.md": {
+      "git_blob_sha1": "2e01dc76950aedbf9d4c2bb41773c96fb5d1bccf",
+      "sha256": "dd9f1f552764732b4409faf537acb145fb6fb5161426e429e8abacba2ce69c2c"
+    },
+    "docs/shared/03-Manufacturing-Fixture.md": {
+      "git_blob_sha1": "b741e5109c0bed8d19bdf35a9d335816ebbc6594",
+      "sha256": "7a12f306b05e2cea9fe6114896ece2bdf4d20bd6bff77c402a6ea1adcbf46c3b"
+    },
+    "docs/shared/04-Study-and-Acceptance-Templates.md": {
+      "git_blob_sha1": "2fbf6377df0f800b00d31ae989aac66ec6601b99",
+      "sha256": "0f415507c62022be4780abc5be2d3334dae0b8628baf2d5e6c33de452312fe2b"
+    },
+    "docs/shared/05-Integrated-Pilot-and-Roadmap.md": {
+      "git_blob_sha1": "bc6e3273a1ed7377644dabcf033baa597850001f",
+      "sha256": "0abab680c3c1594bf44128133094a3c9adf0a255282792a0936bd09c8d3fab8b"
+    },
+    "docs/shared/06-Source-Review.md": {
+      "git_blob_sha1": "c48698565f337f5d7def30a66beddb39b9c3d7ed",
+      "sha256": "bddf3058686117c0f8f95e433c1f6d4aefa0e6ccda053616c8eba59f8a53bd2b"
+    },
+    "docs/strategy/01-Specification.md": {
+      "git_blob_sha1": "81641b45d299e3f0eb7a9b77c127c3790085ca53",
+      "sha256": "e0edec90e2e8b4bf511a23db246c26a57261b09213b71f2cc6cb9d5e7605b67a"
+    },
+    "docs/strategy/02-Research.md": {
+      "git_blob_sha1": "27521408646db079e227d02de6298a0bee5a3d4f",
+      "sha256": "aafe22d5e7bc858af1175631de2ca6845271ee26e7cded8f10b5e4a5b4372d65"
+    },
+    "docs/strategy/03-Implementation-Framework.md": {
+      "git_blob_sha1": "6d9d31d00596cbc42c208bce7f7eaa6a30af7b76",
+      "sha256": "5f345631406df18487c55ec5a5f16366180880502524e0bf56ab0b2ac5e0b325"
+    },
+    "docs/strategy/04-Assessment.md": {
+      "git_blob_sha1": "46a05d7eb16dd06092113e83f157dee560b437ea",
+      "sha256": "c59c976a2c48e87ef9eb9d60fb2054ed2a3335078f6c6258a32bd853323e2ff9"
+    },
+    "docs/strategy/05-Benchmark.md": {
+      "git_blob_sha1": "7f3bc0f63b2b1a14aeb05b9620c708859a4bd8c5",
+      "sha256": "98a91c8988a4ca0afd71c1a33152d4d0f47188cecf901b945d648d568e454285"
+    },
+    "docs/strategy/06-Case-Studies.md": {
+      "git_blob_sha1": "81273479f69b0ecde92be86d9dbdd9b79dea8e21",
+      "sha256": "2cfff651ac36539d60d9ba23b4de3adff57e0c2927b228556a591839773b0cdc"
+    },
+    "docs/strategy/07-Commercial-Products.md": {
+      "git_blob_sha1": "201df2c7ad451e5db3b4dfb4b1428b4400bfac92",
+      "sha256": "4efd629834d5d2309c7202d5223b14daa870f60a6979b3702e1cc4e859d5bf52"
+    },
+    "docs/validation.txt": {
+      "git_blob_sha1": "b7a3aa6e52a23928f53bc8dd083d19423708b01f",
+      "sha256": "f34b36fcb99c40523d1c93c370f40852b687eaed0f013712f802ee98d04c5c6f"
+    },
+    "docs/workforce/01-Specification.md": {
+      "git_blob_sha1": "b051a2076f202bfce8d429a674c2d59d0c0a5be3",
+      "sha256": "18a555bb1815c1451b6e34b18c8656a216b54e812ecfed449b3e99da402fa7ed"
+    },
+    "docs/workforce/02-Research.md": {
+      "git_blob_sha1": "fbbc942915cc48789854c014c88ddbd15a15d613",
+      "sha256": "99c53255af1a0c5c69a146e6cc52dea60ae365fdbca221a8926eeb8cd34fb965"
+    },
+    "docs/workforce/03-Implementation-Framework.md": {
+      "git_blob_sha1": "c67fcd5bf5ae82ee02d6c64a07d9596ad713b6b4",
+      "sha256": "4c7132192ff30094a373ed517af09ff03c86a78d0610ced1dabb1d92edc87920"
+    },
+    "docs/workforce/04-Assessment.md": {
+      "git_blob_sha1": "93cac7c1c2b3b8655922a2b355b00921834b0039",
+      "sha256": "6ddc6ac32f661490a7cd4a7abb1faf17d24bfd8e376a3acaf6decfd4bbb3d014"
+    },
+    "docs/workforce/05-Benchmark.md": {
+      "git_blob_sha1": "48013b6d27ec143af0c45226e3e2921b41eccb8b",
+      "sha256": "c4aceff53f5911c208712a3923626d77a57f2bcf822a81424cc7803376be00a5"
+    },
+    "docs/workforce/06-Case-Studies.md": {
+      "git_blob_sha1": "16b7353490bfbf7cdf764696e38eb359abf0b168",
+      "sha256": "73685927da2fcfa88081416f4ef683a42ae6f1a5ed47e3b59378ac3c580e818b"
+    },
+    "docs/workforce/07-Commercial-Products.md": {
+      "git_blob_sha1": "c61b0ab911e2f7f6cc9cdc94da735c9ab2512a2f",
+      "sha256": "fcabca9828c1ace4e3915925122f07690a7ecfc515d61f2e1658dcc0f7bcaceb"
+    },
+    "results/README.md": {
+      "git_blob_sha1": "f8e36563a230f7a3cf356e525bd5b5c89b5579c0",
+      "sha256": "e5c3a59f7be077c9267237481120d644f4c2286ee99aed6c7addad40e8059f92"
+    },
+    "results/assessment-template.json": {
+      "git_blob_sha1": "3cfc06f366f9456340954478d6f2ee205f934d2a",
+      "sha256": "ccf0a3f109bbdcefba60c3323294bd1a6715dc2c26bfa01b52e6727867aa3d62"
+    },
+    "results/reference-20261222/T-001.json": {
+      "git_blob_sha1": "62e066b1a75c56688028aa876414e771913d9cc9",
+      "sha256": "ffd00a653a713372fd61afc7f363fe0bf23135798366df38a71b4a6e5f8c686d"
+    },
+    "results/reference-20261222/T-002.json": {
+      "git_blob_sha1": "36c1a4bd84d93ca6bbcd2abf7f468454c6f35a0f",
+      "sha256": "655da2159466d9b8bd50ae29bb1efc6bf1d4dbef5b2e3154d2eb15aad9bf792a"
+    },
+    "results/reference-20261222/T-003.json": {
+      "git_blob_sha1": "9677c7812b4a29fd5a01cbc2930d832098e129e2",
+      "sha256": "e3c2d11bc03c4b8a87abda3e67349aa449fb0451173e40e73e1d92dba8dc46ff"
+    },
+    "results/reference-20261222/T-004.json": {
+      "git_blob_sha1": "fea3981e0e27f7ebabf4a83e06ce9fbff3c6a2e0",
+      "sha256": "210daf31b5d584a7ff6f7999e2a6a322a7e7036a8566cdff70bdd59c4dafd521"
+    },
+    "results/reference-20261222/T-005.json": {
+      "git_blob_sha1": "110b57596f852a2e75f10ac39d8a218a60457e50",
+      "sha256": "96538de75bf926c6b3be3ca81ff4315c2d164ce2f2eeeb7b3f8f1213beeaa3e2"
+    },
+    "results/reference-20261222/T-006.json": {
+      "git_blob_sha1": "a4b1d61478d982a37976eb218c3e0ff045d3f524",
+      "sha256": "a41614cc8ba96524185def9c04482cb2539549662420ae63d00738346bd39b5e"
+    },
+    "results/reference-20261222/T-007.json": {
+      "git_blob_sha1": "136b98b7197370cd87ace3899828947b40e904ee",
+      "sha256": "d5eb1329bf659d9072c53d9d5227b90f537332dc3ca978015b027277f5340b09"
+    },
+    "results/reference-20261222/T-008.json": {
+      "git_blob_sha1": "69eea242a607cdcb671e196fea360511bd70aedf",
+      "sha256": "ace0529c1ec41223057c544431f68652a9d1245138ac619390d246fc26c58b15"
+    },
+    "results/reference-20261222/T-009.json": {
+      "git_blob_sha1": "986cf9eddf4e70e59ed9731f3899250f784d673c",
+      "sha256": "b4b8d2944ba5699b3c8b06a54fc63838187c370cdec28ac713b5e000a9622b48"
+    },
+    "results/reference-20261222/T-010.json": {
+      "git_blob_sha1": "7565f6b21034dc631298cd06a57c9c98dfe81e95",
+      "sha256": "57baa2b4915ccb21ac4bd04d5cfae4d6e2fefec93e2da324761c8599283d2e15"
+    },
+    "results/reference-20261222/T-011.json": {
+      "git_blob_sha1": "7f09c4fcadee16533cbebe79d04e7cccec2d9920",
+      "sha256": "5025940a509ca39b9eead8e6fdecc3485e9e358d69d917ee54960e39a9a41467"
+    },
+    "results/reference-20261222/T-012.json": {
+      "git_blob_sha1": "7cd7794262d0f0b262b70bde3626d9ae0f92cf1f",
+      "sha256": "e65b584c5412c785b3e1d60282eb3ea152a2d5f2e212001f8a0b20238b575952"
+    },
+    "results/reference-20261222/T-013.json": {
+      "git_blob_sha1": "8f029ade09bc6e6981b2ab203c7d340e5ad59952",
+      "sha256": "68e54f7553a9acaeec47b85fd82a4eb28b456336c0e28342cd112f4a15524e2a"
+    },
+    "results/reference-20261222/T-014.json": {
+      "git_blob_sha1": "282ac9cd6d4d3cccd7dd8dd33f42ebc8d114157b",
+      "sha256": "4198fe4ac88a74c358a02efbb7fe595bc86e68b9ccf86ff8a45abf8a000d0263"
+    },
+    "results/reference-20261222/T-015.json": {
+      "git_blob_sha1": "2560cbd3566947cae453a466e3cad94e2434491d",
+      "sha256": "507081310f0eb4cb99f6f8c51764e32fa4b92b3d3a8863b41ddeaf7e6facdf35"
+    },
+    "results/reference-20261222/T-016.json": {
+      "git_blob_sha1": "c5e9bd6e604d5e55f97ed833e1ef85a83e6d7f2d",
+      "sha256": "0e31b3bc3d7ddbbde8494d1f46e857a78eee14c486fd1208d7e9917fb218475d"
+    },
+    "results/reference-20261222/T-017.json": {
+      "git_blob_sha1": "4c85a3dec6d93577cc8540f2af06a4c3d7113a35",
+      "sha256": "fc26ba4fe84ad2c2427d53d6e244664f147c586dc5e82ccc687d1635c0934ebe"
+    },
+    "results/reference-20261222/T-018.json": {
+      "git_blob_sha1": "779ab733e268890ab00396ae388ed4afe21ecdde",
+      "sha256": "171d47307d8bb08abef0961d7870ff705f526580aa5bff569635784594f87876"
+    },
+    "results/reference-20261222/T-019.json": {
+      "git_blob_sha1": "271adecb54d5cc07faa8e6c8d21ad638032bfabf",
+      "sha256": "8e8b3064694b6adfd7244d33e2a7c57a2c5524f4c3f22addcf6248ad51c05c05"
+    },
+    "results/reference-20261222/T-020.json": {
+      "git_blob_sha1": "49d52c920d629727a5f82cf8f542ddf2bb3427b7",
+      "sha256": "71f13c0d4600350e2b7ca7f0681cdd42775fdd18785c1cf2efe417ae3f0f997d"
+    },
+    "results/reference-20261222/T-021.json": {
+      "git_blob_sha1": "7d1443b5f2fdb486fb4d4c41aec62c282aae2827",
+      "sha256": "35c5ff218781846ea273e73d29577956bba8d152452183bb5e2e3444809b0fe2"
+    },
+    "results/reference-20261222/T-022.json": {
+      "git_blob_sha1": "4dd365bb082749ddc2f3d3ebc833d469d6ab9804",
+      "sha256": "4f802cc9dca06bebbd29c3831a79f792cf6e75e33bdf74c06af299fa4f04cfe4"
+    },
+    "results/reference-20261222/T-023.json": {
+      "git_blob_sha1": "70fc7cb188fdd5d49a9d53413b822f118b9f630d",
+      "sha256": "1fa71d262caecd57300843c6726d5735df284b83ef15c7da9de48e778ee50cad"
+    },
+    "results/reference-20261222/T-024.json": {
+      "git_blob_sha1": "24d9390573f697bd7094c8fa7f4126d97fe23771",
+      "sha256": "8d9e343c9a1c743bb301e1e8d087eeb7fd306af117a9a29b7272ec77e6e28ffb"
+    },
+    "results/reference-20261222/T-025.json": {
+      "git_blob_sha1": "f198f2633462d7b1ef5ae2f84c48d2f0f8d25f24",
+      "sha256": "561c8941a30a95a6e3025736fcedea1942f2065100326b9569273957d2f3ada3"
+    },
+    "results/reference-20261222/T-026.json": {
+      "git_blob_sha1": "e2430086861c73fe8be40eeec98998f7e06ecd93",
+      "sha256": "d64243546d056c25bed4a8fc1ad2b6745b854876585584166f2f722e6610dac4"
+    },
+    "results/reference-20261222/T-027.json": {
+      "git_blob_sha1": "277a07f95a18738481baa0875e165a9dcb612890",
+      "sha256": "1480f16d002181c6741a0f310ab8d0a258b427ac3a1f4219300b5aec589e1780"
+    },
+    "results/reference-20261222/T-028.json": {
+      "git_blob_sha1": "aa5b64be7002e1a1f22ddfe352414a12500f4980",
+      "sha256": "4858d4fb0d51da45264044e31c1c3bf2311b3d04cbff857ab3a9ba10eeb023a9"
+    },
+    "results/reference-20261222/T-029.json": {
+      "git_blob_sha1": "6495c9ac0c58029901d09afa3c82e2114911bc6a",
+      "sha256": "bfce2600309663e8b9e14fe2f9f21e762a6ba3fbfa371e8e832416f0cd37cea3"
+    },
+    "results/reference-20261222/T-030.json": {
+      "git_blob_sha1": "4cd4ab0bd68565451b0be58b04120adfade4e76c",
+      "sha256": "49c57b27dffdd46cefdf0c16b6c9063549693200a1a671deb6df049cfd953cca"
+    },
+    "results/reference-20261222/T-031.json": {
+      "git_blob_sha1": "ad105e6f35c1f6dab4454039d0e91daa8dd7c7db",
+      "sha256": "2f0a0ff0e3338db640f1e536120e5e6c53be8271bb7ca62ae0e4940a35cce677"
+    },
+    "results/reference-20261222/T-032.json": {
+      "git_blob_sha1": "750cc192e6ec208cf73e8f90e79c9318d37bd614",
+      "sha256": "6ae2f92869e0eba480ef0141555c1e657c2ac39d25ebba5a9ccef25e4cb473fe"
+    },
+    "results/reference-20261222/T-033.json": {
+      "git_blob_sha1": "de5cc39f60e6a9ea1a8b325d3c6b3c6ec8d36245",
+      "sha256": "9da0454c6243bce3bb54c04aabf9b58f279b1c54d03e55e252360e5f809a14a4"
+    },
+    "results/reference-20261222/T-034.json": {
+      "git_blob_sha1": "6908c9482b46a255ae2d3541610a2dc963ce67ed",
+      "sha256": "14bc086da68f8621a23b0c529dd471420912cfb9cfc54664c27e4479ce95c339"
+    },
+    "results/reference-20261222/T-035.json": {
+      "git_blob_sha1": "599c3ee04e07f7d2d90bfe6e017a5433a95766b7",
+      "sha256": "e64b6a43edf8359c80437664ca381625f58055fbd44eaaf67c0853eca2c52ba0"
+    },
+    "results/reference-20261222/T-036.json": {
+      "git_blob_sha1": "38e666443ea67bc2470dde6cae3715980f15fd6f",
+      "sha256": "b3825180fdd8c69972d18af8ce214d61f0fdac5637f6f898003b2a61c3a7e8fa"
+    },
+    "results/reference-20261222/T-037.json": {
+      "git_blob_sha1": "ee9307fc9a6ea5d389cd87954154bf978a0c7b2b",
+      "sha256": "4b81e39fef9e230f04747f854f8098b1867fdcac74ecb185a502e0f65f79472c"
+    },
+    "results/reference-20261222/T-038.json": {
+      "git_blob_sha1": "af145fc1f6c2f2e1bdde09135ba3fee31598defa",
+      "sha256": "e80c3b0043a48426f45022032614181f512df81a29748dbc8aebb02846c249ef"
+    },
+    "results/reference-20261222/manifest.json": {
+      "git_blob_sha1": "782e357024703d842ddb1981cba4068bac74dad7",
+      "sha256": "369e2720f93e83587799ab98ab07ee39254403008b4d56981ea524d1685c2bef"
+    },
+    "results/reference-20261222/plan.json": {
+      "git_blob_sha1": "29abbf67ebdfbdaa8fb90d785d003817d953d018",
+      "sha256": "d2fc0f15639b65c4db3e59a0e7277cd8a7b3c4f995171307c412c2b171611762"
+    },
+    "results/reference-20261222/summary.json": {
+      "git_blob_sha1": "b4b2efda491bb5312db8da2545a69aa274db77c4",
+      "sha256": "449a9970070f7a31837cc0050d43cd84d7c36dd661dba44610fd05fecfa73b96"
+    },
+    "runtime/aent/__init__.py": {
+      "git_blob_sha1": "2147947995e17eaf0d13a0c321822e49759c56d4",
+      "sha256": "3fdd04c626ddf3b6483580a60a8d8475acc47f749c77f06d109ccf6f78f51112"
+    },
+    "runtime/aent/assessment.py": {
+      "git_blob_sha1": "a82cdc6c8dc8d722e051410332d4607368f521f9",
+      "sha256": "9f3a07123155ff9f91112e6246d6df55bfd5dad4d519ceffc6ac00016c138fdd"
+    },
+    "runtime/aent/oracle.py": {
+      "git_blob_sha1": "5a50760934ce8a0d73ef314d87b7ef0bc12481d9",
+      "sha256": "eab2826663f5933a959274c4881c5e0347334b480f3acdbd163c9ad6d78a4a31"
+    },
+    "runtime/aent/reference.py": {
+      "git_blob_sha1": "096bec2036d9aff23053942bfcb9867d36a1d31f",
+      "sha256": "98403e1b039789fc713d11280b083209a440bc66d9724a6317047b7bf9783cd4"
+    },
+    "runtime/aent/runner.py": {
+      "git_blob_sha1": "fea30876ee244e40f455ba26d73cf18f3da97462",
+      "sha256": "64adba09203954ee4e924a495081937bb6f4ca57cd9c7ce1559f07230b07a379"
+    },
+    "runtime/aent/sandbox.py": {
+      "git_blob_sha1": "4bd3339e0b45bc6ed8a300dc6dce0f8601ebac50",
+      "sha256": "ecc1b8e81751443430c39f197e6e81c9bf52b73bb52826871eb7a16c1f882749"
+    },
+    "runtime/aent/session.py": {
+      "git_blob_sha1": "65d4db2866be3eeab861895febde41a01c2729e0",
+      "sha256": "1e68e0443d85da356fb9616d3e5258fd1e53a4b00eb06d1bbbb2fad9a7ef01c8"
+    },
+    "runtime/fixtures/cases.json": {
+      "git_blob_sha1": "e36a5335b81b7debe96918f34af0001141981b26",
+      "sha256": "ef6f8bc6cfccb1e88e2b4c8663deecf843dea5df8e4bee104884818acd851d3a"
+    },
+    "runtime/fixtures/criteria.json": {
+      "git_blob_sha1": "b221c643f3633cd28494e73a84881e36c32d914b",
+      "sha256": "4625b1d0c60eb3a8ab2eb5b18c4e9d32782b65bf92ca15eb818c780a466322ba"
+    },
+    "runtime/fixtures/manufacturing.json": {
+      "git_blob_sha1": "57f2eefc58b6428bd91883ab160a18d8446dfa88",
+      "sha256": "b421ed0e8dcdba932dda72884878a8b975dc524488177c1113b6b0da6599833c"
+    },
+    "runtime/fixtures/oracle.json": {
+      "git_blob_sha1": "9e263c4cdd803f0a225521e2173f6be42fde3d1f",
+      "sha256": "a0b345f26c6c3c6dd545283ca89e3769a6f6050e3ba38c44dcecf096a0189d12"
+    },
+    "runtime/tests/test_engineering.py": {
+      "git_blob_sha1": "1f224f0e21565186c4a4ee0123e689fb54b4d433",
+      "sha256": "3cc8118dcecd07b2d4e58a63cb4761c0dd47abd5a02d55141dafea90a4c1ae80"
+    }
+  },
+  "source_file_count": 108,
+  "intentional_updated_paths": [
+    "README.md",
+    "architecture/ADR-001-repository-boundary.md",
+    ".github/workflows/enterprise-ci.yml",
+    ".gitignore",
+    "ci.sh"
+  ],
+  "status": "verified source blob identity before migration; source ARE is unchanged"
+}

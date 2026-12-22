@@ -1,0 +1,237 @@
+{
+  "counts": {
+    "validation": "PASS (document structure and static fixture arithmetic only)",
+    "markdown_files": 43,
+    "domain_docs": 35,
+    "enterprise_candidate_criteria": 20,
+    "implementation_tasks": 30,
+    "research_proposals": 10,
+    "domain_benchmark_cases": 30,
+    "shared_rfq_cases": 8,
+    "existing_adopter_ids": 23,
+    "missing_local_links": 0,
+    "malformed_table_blocks": 0,
+    "markdown_lines": 2441,
+    "markdown_bytes": 207654,
+    "actual_enterprise_trials": 0,
+    "actual_model_trials": 0,
+    "official_criteria_changes": 0
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4610,
+      "sha256": "31e56eebeaf7aa30cf61812563a18e87880845d5e9059e02e7a241e6b5169ae4"
+    },
+    {
+      "path": "engineering/README.md",
+      "bytes": 5336,
+      "sha256": "e0795e80fa1ddf5934174aa26aaad1da255237cb712c7ef149689f7df52431f0"
+    },
+    {
+      "path": "knowledge/01-Specification.md",
+      "bytes": 5213,
+      "sha256": "051381329a5c8afdd1f8c5794b08caec2869bf9e32ed4882963ec8ffd24beeb5"
+    },
+    {
+      "path": "knowledge/02-Research.md",
+      "bytes": 4668,
+      "sha256": "c792f10d03875e35b53fe34d2d1bd03f7f4c52a8df4c257f5090dc800032922f"
+    },
+    {
+      "path": "knowledge/03-Implementation-Framework.md",
+      "bytes": 4399,
+      "sha256": "e3ad9aa39a8a893ea8c5fd363ef11542b7879337c9aaa6d86fbf6160c005f9e6"
+    },
+    {
+      "path": "knowledge/04-Assessment.md",
+      "bytes": 6214,
+      "sha256": "df251a24ba257cbbc27ea823251bb381029703d6a778d6517b40b7a12bafe218"
+    },
+    {
+      "path": "knowledge/05-Benchmark.md",
+      "bytes": 4808,
+      "sha256": "b613649a7b7c9e80b447ae74c7802e49460fbdd03ca8141c5694b47c0e67814e"
+    },
+    {
+      "path": "knowledge/06-Case-Studies.md",
+      "bytes": 4652,
+      "sha256": "20c4021f460348e226a6a96aef3057dab680fa295dee90857982d8fb351844ad"
+    },
+    {
+      "path": "knowledge/07-Commercial-Products.md",
+      "bytes": 3838,
+      "sha256": "f1889b1dc4e64632717798c4d21dfffeb2adc1f415a30429f8d86f3858431a42"
+    },
+    {
+      "path": "operations/01-Specification.md",
+      "bytes": 5071,
+      "sha256": "6dd9adfad4de99a686533df30493334c270cdd0a4b1ed0877df776a3491afc73"
+    },
+    {
+      "path": "operations/02-Research.md",
+      "bytes": 4597,
+      "sha256": "f95ab86177ce8be4176250b18a6a0e1a2c9f747bb823db8cabc567baf9287d41"
+    },
+    {
+      "path": "operations/03-Implementation-Framework.md",
+      "bytes": 4325,
+      "sha256": "496c3797126a8888eaf579641a9bbb953558af821ce906eca0fd45db16057b7b"
+    },
+    {
+      "path": "operations/04-Assessment.md",
+      "bytes": 6260,
+      "sha256": "347d21ada63b03f1cce87656dfe764ba06221bfc07dfe74c3373b58e79e38671"
+    },
+    {
+      "path": "operations/05-Benchmark.md",
+      "bytes": 4801,
+      "sha256": "b1817e9a4610f921d2dc944dc764b85c2a7bf63c11b8ef52e65135caf86dc7e9"
+    },
+    {
+      "path": "operations/06-Case-Studies.md",
+      "bytes": 4565,
+      "sha256": "503c99384ebc8900281411853d0c399cb263bfeb7618a1252340d13c443c4809"
+    },
+    {
+      "path": "operations/07-Commercial-Products.md",
+      "bytes": 3803,
+      "sha256": "44040d7d73871241863b7a55cba323d0fe97d5a7e3ed0831d1c9eaca463350f8"
+    },
+    {
+      "path": "organization/01-Specification.md",
+      "bytes": 5147,
+      "sha256": "49902dc627c3e8b6b9ac64727b39f7ebd25e7f850ece3a663d5ca56be640b336"
+    },
+    {
+      "path": "organization/02-Research.md",
+      "bytes": 4702,
+      "sha256": "9b7a6f55196139138af7174079d75e0a07a6fb0b0a574730b38fe2f130cc123f"
+    },
+    {
+      "path": "organization/03-Implementation-Framework.md",
+      "bytes": 4347,
+      "sha256": "bff9972080e67397cc35e1b82248ab082b484a8d4da7dc8d2d8959b8e78205a9"
+    },
+    {
+      "path": "organization/04-Assessment.md",
+      "bytes": 6305,
+      "sha256": "f4d3df18155d2dab4ea0f83b82f9211b9fd4996141c8ed08d1cc1b33e33eaab7"
+    },
+    {
+      "path": "organization/05-Benchmark.md",
+      "bytes": 4791,
+      "sha256": "b1ceacdd4a8d16f69fe93219f69b132feb1246142ef604a0a0bca5358cee0c1e"
+    },
+    {
+      "path": "organization/06-Case-Studies.md",
+      "bytes": 4577,
+      "sha256": "d2cd0dcbb84ffddc1c0163c64d0156faa764c9ba73c61a8ff37d1c544f965dfc"
+    },
+    {
+      "path": "organization/07-Commercial-Products.md",
+      "bytes": 3754,
+      "sha256": "e6070e70153016e0bb959acb5b8c27e3e5c645c7a1fe8caccb67e141d8fba8b5"
+    },
+    {
+      "path": "shared/01-Architecture-and-Crosswalk.md",
+      "bytes": 3880,
+      "sha256": "b4f89f098d2a50a147136d3013d52d0147caddd91b660f37e6ce94a48c94e437"
+    },
+    {
+      "path": "shared/02-Evidence-and-Governance.md",
+      "bytes": 4907,
+      "sha256": "dd9f1f552764732b4409faf537acb145fb6fb5161426e429e8abacba2ce69c2c"
+    },
+    {
+      "path": "shared/03-Manufacturing-Fixture.md",
+      "bytes": 4519,
+      "sha256": "7a12f306b05e2cea9fe6114896ece2bdf4d20bd6bff77c402a6ea1adcbf46c3b"
+    },
+    {
+      "path": "shared/04-Study-and-Acceptance-Templates.md",
+      "bytes": 4093,
+      "sha256": "0f415507c62022be4780abc5be2d3334dae0b8628baf2d5e6c33de452312fe2b"
+    },
+    {
+      "path": "shared/05-Integrated-Pilot-and-Roadmap.md",
+      "bytes": 3774,
+      "sha256": "0abab680c3c1594bf44128133094a3c9adf0a255282792a0936bd09c8d3fab8b"
+    },
+    {
+      "path": "shared/06-Source-Review.md",
+      "bytes": 7793,
+      "sha256": "88ad91eb7a79d458a04c7bb807050662824c67ced381fd3279a4476366a61586"
+    },
+    {
+      "path": "strategy/01-Specification.md",
+      "bytes": 5126,
+      "sha256": "e0edec90e2e8b4bf511a23db246c26a57261b09213b71f2cc6cb9d5e7605b67a"
+    },
+    {
+      "path": "strategy/02-Research.md",
+      "bytes": 4808,
+      "sha256": "aafe22d5e7bc858af1175631de2ca6845271ee26e7cded8f10b5e4a5b4372d65"
+    },
+    {
+      "path": "strategy/03-Implementation-Framework.md",
+      "bytes": 4418,
+      "sha256": "5f345631406df18487c55ec5a5f16366180880502524e0bf56ab0b2ac5e0b325"
+    },
+    {
+      "path": "strategy/04-Assessment.md",
+      "bytes": 6348,
+      "sha256": "c59c976a2c48e87ef9eb9d60fb2054ed2a3335078f6c6258a32bd853323e2ff9"
+    },
+    {
+      "path": "strategy/05-Benchmark.md",
+      "bytes": 4974,
+      "sha256": "98a91c8988a4ca0afd71c1a33152d4d0f47188cecf901b945d648d568e454285"
+    },
+    {
+      "path": "strategy/06-Case-Studies.md",
+      "bytes": 4828,
+      "sha256": "2cfff651ac36539d60d9ba23b4de3adff57e0c2927b228556a591839773b0cdc"
+    },
+    {
+      "path": "strategy/07-Commercial-Products.md",
+      "bytes": 3813,
+      "sha256": "4efd629834d5d2309c7202d5223b14daa870f60a6979b3702e1cc4e859d5bf52"
+    },
+    {
+      "path": "workforce/01-Specification.md",
+      "bytes": 5094,
+      "sha256": "18a555bb1815c1451b6e34b18c8656a216b54e812ecfed449b3e99da402fa7ed"
+    },
+    {
+      "path": "workforce/02-Research.md",
+      "bytes": 4640,
+      "sha256": "99c53255af1a0c5c69a146e6cc52dea60ae365fdbca221a8926eeb8cd34fb965"
+    },
+    {
+      "path": "workforce/03-Implementation-Framework.md",
+      "bytes": 4371,
+      "sha256": "4c7132192ff30094a373ed517af09ff03c86a78d0610ced1dabb1d92edc87920"
+    },
+    {
+      "path": "workforce/04-Assessment.md",
+      "bytes": 6173,
+      "sha256": "6ddc6ac32f661490a7cd4a7abb1faf17d24bfd8e376a3acaf6decfd4bbb3d014"
+    },
+    {
+      "path": "workforce/05-Benchmark.md",
+      "bytes": 4854,
+      "sha256": "c4aceff53f5911c208712a3923626d77a57f2bcf822a81424cc7803376be00a5"
+    },
+    {
+      "path": "workforce/06-Case-Studies.md",
+      "bytes": 4681,
+      "sha256": "73685927da2fcfa88081416f4ef683a42ae6f1a5ed47e3b59378ac3c580e818b"
+    },
+    {
+      "path": "workforce/07-Commercial-Products.md",
+      "bytes": 3777,
+      "sha256": "fcabca9828c1ace4e3915925122f07690a7ecfc515d61f2e1658dcc0f7bcaceb"
+    }
+  ]
+}

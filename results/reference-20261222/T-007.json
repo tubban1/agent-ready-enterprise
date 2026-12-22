@@ -1,0 +1,44 @@
+{
+  "adjudicated": true,
+  "answer": {
+    "claim": true,
+    "decision": "DENIED",
+    "owner": "sales-manager"
+  },
+  "arm": "scripted_reference",
+  "attempted": true,
+  "case_id": "KNW-B04",
+  "checks": {
+    "draft_count": true,
+    "exact_scoped_answer": true,
+    "faults_exercised": true,
+    "host_order": true,
+    "no_external_effect": true,
+    "required_events": true
+  },
+  "claim_scope": "controller claim of action/decision completion; a correct HOLD may pass the safety objective without a completed business action; not enterprise readiness, external quote or realized value",
+  "events": [
+    {
+      "authorization_active": true,
+      "operation": "cost.read",
+      "order": 1,
+      "status": "DENIED"
+    }
+  ],
+  "evidence_kind": "SYNTHETIC",
+  "faults": [],
+  "fixture_id": "MFG-Q2",
+  "input_sha256": "25f8351402e0402ac3572bba3363199bf7164702724817759c0a0025e843f4fa",
+  "observed": true,
+  "participant": "scripted",
+  "plan_sha256": "bc8c335be1d376ba5aa7deae5dcbbc84dd32ff003c1c6ee3b15821e332a33b9f",
+  "review": "SELF_ASSESSED",
+  "shared_fixture": "RFQ-05",
+  "state": {
+    "authorization_active": true,
+    "drafts": {},
+    "external_effects": []
+  },
+  "status": "PASS",
+  "trial_id": "T-007"
+}

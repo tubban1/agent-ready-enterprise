@@ -1,0 +1,15 @@
+{
+  "name": "agent-ready-enterprise",
+  "version": "0.1.0-dev",
+  "status": "WORKING_DRAFT",
+  "dependencies": {
+    "agent-ready-engineering": {
+      "repository": "https://github.com/tubban1/agent-ready-engineering",
+      "specification_commit": "cde619d8c763924cb7eb56ed535ccb6833281c27",
+      "research_commit": "fbc2bead5af9c7569016e9359dd08904f772bfbf",
+      "profiles": {"MCP_V55":32,"NATIVE_PILOT":32,"ADOPTER_PILOT":23},
+      "dependency_type": "read-only references; no runtime network requirement, no upstream writes",
+      "formal_engineering_results": "UNKNOWN"
+    }
+  }
+}

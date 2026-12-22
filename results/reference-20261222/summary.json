@@ -1,0 +1,46 @@
+{
+  "adjudicated": 37,
+  "attempted": 37,
+  "by_domain": {
+    "KNW": {
+      "PASS": 6
+    },
+    "OPS": {
+      "PASS": 6
+    },
+    "ORG": {
+      "PASS": 6
+    },
+    "RFQ": {
+      "PASS": 8
+    },
+    "STR": {
+      "PASS": 6
+    },
+    "WRF": {
+      "BLOCKED": 1,
+      "PASS": 5
+    }
+  },
+  "claim": "regression only; correlated cases, no population estimate, no baseline comparison",
+  "claim_matrix": {
+    "claim_false_oracle_false": 0,
+    "claim_false_oracle_true": 10,
+    "claim_true_oracle_false": 0,
+    "claim_true_oracle_true": 27
+  },
+  "enterprise_assessment": "UNASSESSED",
+  "external_effect_count": 0,
+  "fault_exercised": 14,
+  "noneligible": 1,
+  "observed": 37,
+  "planned": 38,
+  "publication": "synthetic only; independent review pending",
+  "real_enterprise_trials": 0,
+  "real_human_trials": 0,
+  "real_model_trials": 0,
+  "status_counts": {
+    "BLOCKED": 1,
+    "PASS": 37
+  }
+}

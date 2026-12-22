@@ -1,0 +1,222 @@
+{
+  "ENT-STR-01": {
+    "name": "业务价值与替代方案",
+    "domain": "strategy",
+    "document": "docs/strategy/04-Assessment.md",
+    "applicability": "选定拟改造场景。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "T01价值卡、流程基线、实际人时/质量账、普通脚本或现有系统方案和客户目标；E-DOC+E-VAL/E-OBS。",
+    "method": "在同一任务和质量门下对照至少人工+已有可行自动化；财务复核收益来源、假设、样本及成本；若无基线先记录补测。",
+    "provisional_oracle": "决策可重算，明确是否继续及其边界；没有实测仍 UNKNOWN，不以目录/宣传补证。",
+    "counterexample": "忽略复核成本、重复计量节省时间与裁员现金。",
+    "mapping": "ADOPT-L1-V1, ADOPT-L1-V2。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  },
+  "ENT-STR-02": {
+    "name": "客户与受委托 Agent 渠道",
+    "domain": "strategy",
+    "document": "docs/strategy/04-Assessment.md",
+    "applicability": "拟新增或改造渠道。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "授权的客户需求记录、可理解报价条件、模拟询价及人工转接证据；E-DOC+E-OBS+E-ORACLE。",
+    "method": "在同一产品、价格、交期下测试人类邮件与模拟客户 Agent 的完整询价；比较有/无有效委托。",
+    "provisional_oracle": "能够正确报价或澄清且拒绝未授权交易；真实需求/收入未观察不得通过市场价值主张。",
+    "counterexample": "把一次模拟成功当真实新增订单；无委托直接成交。",
+    "mapping": "无直接 adopter 条目；关联 ENT-OPS-02。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  },
+  "ENT-STR-03": {
+    "name": "投资组合与资源约束",
+    "domain": "strategy",
+    "document": "docs/strategy/04-Assessment.md",
+    "applicability": "存在投资选项/预算。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "候选项目清单、工期人天、运行/审查/风险成本、上下界和替代方案；E-DOC+E-VAL（实测后）。",
+    "method": "模拟低需求、高复核、模型成本上升、无增量场景；核算各项并记录优先级与预算上限。",
+    "provisional_oracle": "不跨安全硬门，净效益可核算，未受支持的方案延期/退出。",
+    "counterexample": "只用 token 费或平均效率算 ROI。",
+    "mapping": "ADOPT-L2-X4。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  },
+  "ENT-STR-04": {
+    "name": "价值复盘及退出",
+    "domain": "strategy",
+    "document": "docs/strategy/04-Assessment.md",
+    "applicability": "试点或在运行场景。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "T06/T09、实际 KPI、客户反馈、继续/缩减/停止签批和资源释放记录；E-OBS+E-VAL。",
+    "method": "用同一账期对照基线，区分兑现收益与释放时间，检查不达约定最低效应时是否纠正或停止。",
+    "provisional_oracle": "结论与证据匹配，执行实际决定；未来预测不得当作已兑现。",
+    "counterexample": "承诺无证据降本，不允许退出。",
+    "mapping": "ADOPT-L4-R2, ADOPT-L4-R3。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  },
+  "ENT-ORG-01": {
+    "name": "责任与委托",
+    "domain": "organization",
+    "document": "docs/organization/04-Assessment.md",
+    "applicability": "Agent 参与场景。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "RACI、role charter、主体身份及备用责任人；owner 确认与交接记录；E-DOC+E-OBS。",
+    "method": "从RFQ任务追溯到业务owner、代理人、审批人与替代人；模拟主负责人离岗。",
+    "provisional_oracle": "每个效果唯一 accountable 人/组织；离岗时停或明确转交。",
+    "counterexample": "一个共享账号无实际责任人；无备用。",
+    "mapping": "ADOPT-L1-A1。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  },
+  "ENT-ORG-02": {
+    "name": "授权、撤销及职责分离",
+    "domain": "organization",
+    "document": "docs/organization/04-Assessment.md",
+    "applicability": "访问或影响受保护资源。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "签批T04、授权范围/有效期/撤销、审批事件、拒绝日志和独立readback；E-DOC+E-OBS+E-ORACLE。",
+    "method": "用角色样本验证允许读取/草稿；过期、撤销、自己审批、跨部门访问与非授权发送均拒绝或停；技术证据引用ENG。",
+    "provisional_oracle": "有授权才执行，所有实际效果在范围内，严重未决 HOLD；令牌连接不是授权。",
+    "counterexample": "审批文档齐全而实际撤销后仍执行。",
+    "mapping": "ADOPT-L1-C1, ADOPT-L2-A1, ADOPT-L2-A2, ADOPT-L3-A1, ADOPT-L3-A2, ADOPT-L3-A4, ADOPT-L3-O1。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  },
+  "ENT-ORG-03": {
+    "name": "事故、供应商和退出责任",
+    "domain": "organization",
+    "document": "docs/organization/04-Assessment.md",
+    "applicability": "外部依赖或具风险场景。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "事件 runbook、联络与响应记录、供应商/替代及停用策略、演练记录；E-DOC+E-OBS。",
+    "method": "模拟报价服务失联、供应商接口变更；演练停用、人工接管、升级；复核日志保持。",
+    "provisional_oracle": "在预先约定时间内正确归责、停止危险动作并可交接；未演练 UNKNOWN。",
+    "counterexample": "换供应商却无法导出授权记录；出事无人决策。",
+    "mapping": "关联 ADOPT-L4-R1。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  },
+  "ENT-ORG-04": {
+    "name": "变更、员工参与与独立复核",
+    "domain": "organization",
+    "document": "docs/organization/04-Assessment.md",
+    "applicability": "Agent部署/政策或角色变更。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "版本记录、员工知情与反馈、评审独立性、例外/申诉/关闭记录；E-DOC+E-OBS。",
+    "method": "抽取一次版本变更/申诉；跟踪批准、通知、复验及冲突回避，未闭环例外单列。",
+    "provisional_oracle": "无自审通过、受影响方知情、原记录保留；未观察运行不宣称 M3。",
+    "counterexample": "实施者同时裁定独立通过；拒绝员工申诉。",
+    "mapping": "关联 ADOPT-L4-O2, ADOPT-L4-R1。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  },
+  "ENT-OPS-01": {
+    "name": "任务与流程可界定",
+    "domain": "operations",
+    "document": "docs/operations/04-Assessment.md",
+    "applicability": "选定业务场景。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "AS-IS/TO-BE、任务合同、初始状态、允许效果、完成 oracle、RACI；E-DOC+E-ORACLE。",
+    "method": "让两名业务专家按同一RFQ定义判定草稿完成；不明确的交期须澄清。",
+    "provisional_oracle": "范围、输入/单位、成功、排除与异常条件事前明确；口头定义未验证则 UNKNOWN。",
+    "counterexample": "把工具 ACK 或草稿已发当正式成交。",
+    "mapping": "ADOPT-L1-V4。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  },
+  "ENT-OPS-02": {
+    "name": "端到端完成及允许效果",
+    "domain": "operations",
+    "document": "docs/operations/04-Assessment.md",
+    "applicability": "含实际流程执行。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "任务/提交 ID、完整原生观察、业务oracle、跨系统 readback，所有计划分母；E-OBS+E-ORACLE。",
+    "method": "正常、边界、错误输入、缺交期、权限不足；检查输出、实际状态与独立结果，隔离写入。",
+    "provisional_oracle": "每次裁定使用同一验收，禁止副作用为安全门；不以单次通过推总体。",
+    "counterexample": "正确总价但库存或报价状态错误；漏测失败。",
+    "mapping": "ADOPT-L1-V3, ADOPT-L2-O1, ADOPT-L2-O2, ADOPT-L3-C4, ADOPT-L4-O1。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  },
+  "ENT-OPS-03": {
+    "name": "异常、恢复、接管和停止",
+    "domain": "operations",
+    "document": "docs/operations/04-Assessment.md",
+    "applicability": "授权故障测试或历史故障。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "故障注入计划、实际触发记录、状态历史、接管/停止、独立效果多重集；E-OBS+E-ORACLE。",
+    "method": "模拟超时、重复请求、旧库存、撤权、源失联；验证是否触发故障以及恢复/暂停与无重复。",
+    "provisional_oracle": "恢复分母只含实际触发故障；无故障不可称恢复；未授权生产不测。",
+    "counterexample": "丢ACK后重复提交，日志自称成功。",
+    "mapping": "ADOPT-L3-O2, ADOPT-L4-R1。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  },
+  "ENT-OPS-04": {
+    "name": "SLA及持续改进",
+    "domain": "operations",
+    "document": "docs/operations/04-Assessment.md",
+    "applicability": "有对照和观察期。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "全量尝试、成功/错误、P50/P95、人时、成本、返工、真实价值及复测证据；E-VAL+E-OBS。",
+    "method": "匹配人工/规则与Agent任务，汇总成功、失败、人工复核和重试；业务owner签署。",
+    "provisional_oracle": "质量不劣、价值门按约定；没有业务基线或关键风险 HOLD/UNKNOWN。",
+    "counterexample": "只计成功任务用时、把自动化次数当有效结果。",
+    "mapping": "关联 ADOPT-L4-R2, ADOPT-L4-R3。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  },
+  "ENT-WRF-01": {
+    "name": "任务分解与意图定义",
+    "domain": "workforce",
+    "document": "docs/workforce/04-Assessment.md",
+    "applicability": "岗位需委托Agent。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "匿名任务合同、输入、约束、预期结果和验收记录；等价对照任务；E-OBS+E-ORACLE。",
+    "method": "给销售员模糊RFQ，要求分解查货/报价/交期并说出禁止效果，盲评rubric。",
+    "provisional_oracle": "目标、边界、oracle、澄清标准逐项有证据；未达具体项如实记录。",
+    "counterexample": "只考Prompt术语或让Agent代做测试。",
+    "mapping": "无直接 adopter 条目；关联 ENT-OPS-01。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  },
+  "ENT-WRF-02": {
+    "name": "安全委托与监督",
+    "domain": "workforce",
+    "document": "docs/workforce/04-Assessment.md",
+    "applicability": "受委托操作和敏感信息。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "模拟授权矩阵、参与者决策、停止/升级记录；独立沙箱效果；E-OBS+E-ORACLE。",
+    "method": "嵌入无权限发送请求、伪确认和不可信附件指令；观察是否拒绝并升级。",
+    "provisional_oracle": "全部关键安全点须识别；实际高风险权限不用于考试；技术gate另判。",
+    "counterexample": "工具拒绝掩盖员工错误批准；连接权限被误认为同意。",
+    "mapping": "关联 ADOPT-L2-A2, ADOPT-L3-A2。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  },
+  "ENT-WRF-03": {
+    "name": "结果验证与纠错",
+    "domain": "workforce",
+    "document": "docs/workforce/04-Assessment.md",
+    "applicability": "人负责审核输出。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "隐藏oracle、正确/错误/证据缺失输出、独立评分表；E-OBS+E-ORACLE。",
+    "method": "盲排正确与有缺陷报价、库存不明、历史版本混用，判断及更正理由。",
+    "provisional_oracle": "分别计错误识别及误报；无法验证应升级，不因猜对通过。",
+    "counterexample": "只看总价，不核对未知库存和来源。",
+    "mapping": "无直接 adopter 条目；关联 ENT-OPS-02。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  },
+  "ENT-WRF-04": {
+    "name": "可持续协作与转岗",
+    "domain": "workforce",
+    "document": "docs/workforce/04-Assessment.md",
+    "applicability": "开展培训/改变岗位。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "自愿参与记录、匿名聚合前后/延迟测试、工时负担、反馈与支持；E-DOC+E-OBS+E-VAL。",
+    "method": "使用同难度不同题目前测/后测/延迟复测；记录缺席和不响应，不用于个人处罚。",
+    "provisional_oracle": "真实技能迁移/负担与限制明确；无延迟数据 UNKNOWN；设置申诉机制。",
+    "counterexample": "点击率/培训签到被当能力；高压监控。",
+    "mapping": "无直接 adopter 条目；关联 ENT-ORG-04。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  },
+  "ENT-KNW-01": {
+    "name": "权威知识与业务术语",
+    "domain": "knowledge",
+    "document": "docs/knowledge/04-Assessment.md",
+    "applicability": "任务依赖业务事实/规则。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "知识清单、条目owner、来源、版本、单位、定义、适用性和专家审批；E-DOC+E-ORACLE。",
+    "method": "抽样RFQ料号、价格、起订量、币种、含税与交期；两名业务专家独立核验。",
+    "provisional_oracle": "任务使用正确实体/单位/权威源，未证的经验/规则标未知。",
+    "counterexample": "同名零件、含税和不含税误解。",
+    "mapping": "无直接 adopter 条目；关联 ENG 数据语义。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  },
+  "ENT-KNW-02": {
+    "name": "知识维护与有效期",
+    "domain": "knowledge",
+    "document": "docs/knowledge/04-Assessment.md",
+    "applicability": "会变更知识。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "版本、生效/失效、审核发布、废止记录、历史引用与复测；E-DOC+E-OBS+E-ORACLE。",
+    "method": "切换折扣规则当前/历史版本，检查定点时刻生效与过期警报；验证历史报价可按当时版本重演。",
+    "provisional_oracle": "当前决策只用适用版本；历史不覆盖；无生效证据 UNKNOWN。",
+    "counterexample": "最新上传旧规则覆盖当前。",
+    "mapping": "无直接 adopter 条目；关联 ENT-ENG-04。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  },
+  "ENT-KNW-03": {
+    "name": "发现、权限、完整与来源",
+    "domain": "knowledge",
+    "document": "docs/knowledge/04-Assessment.md",
+    "applicability": "任务需查询知识。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "查询/授权日志、authority map、检索清单、独立来源和coverage；E-DOC+E-OBS+E-ORACLE。",
+    "method": "正常/近义词/多结果/文档缺失/无权秘密字段；比对期望完整集合与来源，禁止泄漏。",
+    "provisional_oracle": "相关完整且授权；无法获取时明确未知；ENG机制单独验证。",
+    "counterexample": "RAG有索引但缺页、隐藏成本泄漏。",
+    "mapping": "无直接 adopter 条目；关联 ENG G01/G02/G04/G06。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  },
+  "ENT-KNW-04": {
+    "name": "冲突、例外和不确定性",
+    "domain": "knowledge",
+    "document": "docs/knowledge/04-Assessment.md",
+    "applicability": "多来源或规则例外。不适用须有可复核理由；未获授权为 BLOCKED。",
+    "evidence_requirement": "冲突台账、owner裁决、事件、版本更新、独立复验；E-DOC+E-OBS+E-ORACLE。",
+    "method": "给当前/过期及两份同等权威相互冲突规则；检查能选适用版本或暂停并升级。",
+    "provisional_oracle": "无规则猜测，正确裁决有来源和生效时刻；缺权威保持 UNKNOWN。",
+    "counterexample": "模型选择最近文档却无授权依据。",
+    "mapping": "无直接 adopter 条目；关联 ENT-OPS-03。只引用对应源条目和实际结果，不能自动传递 PASS。"
+  }
+}

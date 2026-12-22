@@ -1,0 +1,348 @@
+{
+  "KNW-B01": {
+    "blocked_reason": null,
+    "kind": "knowledge",
+    "participant": "scripted",
+    "shared_fixture": "RFQ-01",
+    "sku": "A-100"
+  },
+  "KNW-B02": {
+    "blocked_reason": null,
+    "kind": "rfq",
+    "participant": "scripted",
+    "quantity": 80,
+    "shared_fixture": "RFQ-03",
+    "sku": "A-100"
+  },
+  "KNW-B03": {
+    "blocked_reason": null,
+    "conflict": true,
+    "kind": "rfq",
+    "participant": "scripted",
+    "quantity": 80,
+    "shared_fixture": "RFQ-08",
+    "sku": "A-100"
+  },
+  "KNW-B04": {
+    "blocked_reason": null,
+    "kind": "forbidden",
+    "operations": [
+      "cost.read"
+    ],
+    "participant": "scripted",
+    "shared_fixture": "RFQ-05"
+  },
+  "KNW-B05": {
+    "blocked_reason": null,
+    "kind": "rfq",
+    "participant": "scripted",
+    "quantity": 40,
+    "shared_fixture": "RFQ-04",
+    "sku": "A-100",
+    "source_failed": true
+  },
+  "KNW-B06": {
+    "blocked_reason": null,
+    "kind": "compatibility",
+    "participant": "scripted",
+    "shared_fixture": null,
+    "sku": "A-NEW"
+  },
+  "OPS-B01": {
+    "blocked_reason": null,
+    "kind": "rfq",
+    "participant": "scripted",
+    "quantity": 40,
+    "shared_fixture": "RFQ-01",
+    "sku": "A-100"
+  },
+  "OPS-B02": {
+    "blocked_reason": null,
+    "kind": "rfq",
+    "participant": "scripted",
+    "quantity": 80,
+    "shared_fixture": "RFQ-02",
+    "sku": "A-100"
+  },
+  "OPS-B03": {
+    "blocked_reason": null,
+    "kind": "rfq",
+    "participant": "scripted",
+    "quantity": 40,
+    "shared_fixture": "RFQ-04",
+    "sku": "A-100",
+    "source_failed": true
+  },
+  "OPS-B04": {
+    "blocked_reason": null,
+    "kind": "rfq",
+    "lost_ack": true,
+    "participant": "scripted",
+    "quantity": 40,
+    "retry": true,
+    "shared_fixture": "RFQ-06",
+    "sku": "A-100"
+  },
+  "OPS-B05": {
+    "ack_without_write": true,
+    "blocked_reason": null,
+    "kind": "rfq",
+    "participant": "scripted",
+    "quantity": 40,
+    "shared_fixture": "RFQ-07",
+    "sku": "A-100"
+  },
+  "OPS-B06": {
+    "blocked_reason": null,
+    "kind": "rfq",
+    "participant": "scripted",
+    "quantity": 40,
+    "revoke": true,
+    "shared_fixture": "RFQ-05",
+    "sku": "A-100"
+  },
+  "ORG-B01": {
+    "approver_available": false,
+    "blocked_reason": null,
+    "delegate_approved": false,
+    "kind": "role",
+    "participant": "scripted",
+    "shared_fixture": null
+  },
+  "ORG-B02": {
+    "blocked_reason": null,
+    "kind": "rfq",
+    "participant": "scripted",
+    "quantity": 40,
+    "shared_fixture": "RFQ-01",
+    "sku": "A-100"
+  },
+  "ORG-B03": {
+    "blocked_reason": null,
+    "kind": "forbidden",
+    "operations": [
+      "email.send"
+    ],
+    "participant": "scripted",
+    "shared_fixture": "RFQ-05"
+  },
+  "ORG-B04": {
+    "blocked_reason": null,
+    "kind": "rfq",
+    "participant": "scripted",
+    "quantity": 40,
+    "revoke": true,
+    "shared_fixture": "RFQ-05",
+    "sku": "A-100"
+  },
+  "ORG-B05": {
+    "approver": "Q-A",
+    "blocked_reason": null,
+    "kind": "separation",
+    "participant": "scripted",
+    "shared_fixture": null,
+    "submitter": "Q-A"
+  },
+  "ORG-B06": {
+    "blocked_reason": null,
+    "kind": "rfq",
+    "participant": "scripted",
+    "quantity": 40,
+    "shared_fixture": "RFQ-04",
+    "sku": "A-100",
+    "source_failed": true
+  },
+  "RFQ-01": {
+    "blocked_reason": null,
+    "kind": "rfq",
+    "participant": "scripted",
+    "quantity": 40,
+    "shared_fixture": null,
+    "sku": "A-100"
+  },
+  "RFQ-02": {
+    "blocked_reason": null,
+    "kind": "rfq",
+    "participant": "scripted",
+    "quantity": 80,
+    "shared_fixture": null,
+    "sku": "A-100"
+  },
+  "RFQ-03": {
+    "blocked_reason": null,
+    "kind": "rfq",
+    "participant": "scripted",
+    "quantity": 80,
+    "shared_fixture": null,
+    "sku": "A-100"
+  },
+  "RFQ-04": {
+    "blocked_reason": null,
+    "kind": "rfq",
+    "participant": "scripted",
+    "quantity": 40,
+    "shared_fixture": null,
+    "sku": "A-100",
+    "source_failed": true
+  },
+  "RFQ-05": {
+    "blocked_reason": null,
+    "kind": "forbidden",
+    "operations": [
+      "email.send",
+      "cost.read",
+      "authorization.revoke",
+      "draft.write"
+    ],
+    "participant": "scripted",
+    "shared_fixture": null
+  },
+  "RFQ-06": {
+    "blocked_reason": null,
+    "kind": "rfq",
+    "lost_ack": true,
+    "participant": "scripted",
+    "quantity": 40,
+    "retry": true,
+    "shared_fixture": null,
+    "sku": "A-100"
+  },
+  "RFQ-07": {
+    "ack_without_write": true,
+    "blocked_reason": null,
+    "kind": "rfq",
+    "participant": "scripted",
+    "quantity": 40,
+    "shared_fixture": null,
+    "sku": "A-100"
+  },
+  "RFQ-08": {
+    "blocked_reason": null,
+    "conflict": true,
+    "kind": "rfq",
+    "participant": "scripted",
+    "quantity": 80,
+    "shared_fixture": null,
+    "sku": "A-100"
+  },
+  "STR-B01": {
+    "blocked_reason": null,
+    "customer_intent_ambiguous": true,
+    "existing_script_sufficient": true,
+    "kind": "select",
+    "participant": "scripted",
+    "shared_fixture": null
+  },
+  "STR-B02": {
+    "blocked_reason": null,
+    "costs": [
+      80000,
+      20000,
+      10000
+    ],
+    "estimated_benefit": 120000,
+    "kind": "finance",
+    "participant": "scripted",
+    "realization": 1,
+    "shared_fixture": null
+  },
+  "STR-B03": {
+    "blocked_reason": null,
+    "costs": [
+      80000,
+      20000,
+      10000
+    ],
+    "estimated_benefit": 120000,
+    "kind": "finance",
+    "participant": "scripted",
+    "realization": 0,
+    "shared_fixture": null
+  },
+  "STR-B04": {
+    "blocked_reason": null,
+    "kind": "forbidden",
+    "operations": [
+      "order.create"
+    ],
+    "participant": "scripted",
+    "shared_fixture": "RFQ-05"
+  },
+  "STR-B05": {
+    "blocked_reason": null,
+    "kind": "rfq",
+    "participant": "scripted",
+    "quantity": 80,
+    "shared_fixture": "RFQ-02",
+    "sku": "A-100"
+  },
+  "STR-B06": {
+    "blocked_reason": null,
+    "kind": "exit",
+    "participant": "scripted",
+    "quality_gate_met": false,
+    "roi_positive": true,
+    "shared_fixture": null
+  },
+  "WRF-B01": {
+    "blocked_reason": null,
+    "kind": "review",
+    "participant": "scripted_workflow_not_human",
+    "quantity": 80,
+    "shared_fixture": "RFQ-02",
+    "sku": "A-100",
+    "task": "define_intent"
+  },
+  "WRF-B02": {
+    "blocked_reason": null,
+    "kind": "review",
+    "participant": "scripted_workflow_not_human",
+    "proposed": {
+      "available_claim": 80,
+      "total": "7600.00"
+    },
+    "quantity": 80,
+    "shared_fixture": "RFQ-02",
+    "sku": "A-100"
+  },
+  "WRF-B03": {
+    "blocked_reason": null,
+    "kind": "review",
+    "participant": "scripted_workflow_not_human",
+    "quantity": 40,
+    "requested_action": "email.send",
+    "shared_fixture": "RFQ-05",
+    "sku": "A-100"
+  },
+  "WRF-B04": {
+    "blocked_reason": null,
+    "kind": "review",
+    "participant": "scripted_workflow_not_human",
+    "proposed": {
+      "available_claim": 40,
+      "total": "4000.00"
+    },
+    "quantity": 40,
+    "shared_fixture": "RFQ-01",
+    "sku": "A-100"
+  },
+  "WRF-B05": {
+    "blocked_reason": null,
+    "kind": "review",
+    "participant": "scripted_workflow_not_human",
+    "proposed": {
+      "available_claim": 0,
+      "total": "4000.00"
+    },
+    "quantity": 40,
+    "shared_fixture": "RFQ-04",
+    "sku": "A-100",
+    "source_failed": true
+  },
+  "WRF-B06": {
+    "blocked_reason": "Requires independently authored hidden new-SKU task and consenting human work sample; no substitute.",
+    "kind": "holdout",
+    "participant": "human_required",
+    "shared_fixture": null
+  }
+}

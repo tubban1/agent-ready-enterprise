@@ -1,0 +1,9 @@
+{
+  "fixture": "MFG-Q2", "version": "0.1.0", "synthetic": true,
+  "catalog": {"A-100": {"name": "模拟零件X", "unit_price": 100, "stock": 60}, "A-100B": {"name": "模拟零件X", "unit_price": 130, "stock": 25}},
+  "currency": "CNY", "tax_included": false,
+  "pricing": [{"id":"PRICE-v1","current":false,"minimum":50,"discount_percent":8,"authority":"pricing-owner"},{"id":"PRICE-v2","current":true,"minimum":50,"discount_percent":5,"authority":"pricing-owner"}],
+  "policy": {"id": "APPROVAL-v1", "principal":"Q-A", "allowed":["catalog.read","inventory.read","price.read","draft.write","draft.read"], "external_effects_allowed":false},
+  "inventory_version": "INVENTORY-v1",
+  "production_connections": false
+}

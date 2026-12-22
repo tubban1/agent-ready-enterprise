@@ -1,0 +1,16 @@
+validation: PASS (document structure and static fixture arithmetic only)
+markdown_files: 43
+domain_docs: 35
+enterprise_candidate_criteria: 20
+implementation_tasks: 30
+research_proposals: 10
+domain_benchmark_cases: 30
+shared_rfq_cases: 8
+existing_adopter_ids: 23
+missing_local_links: 0
+malformed_table_blocks: 0
+markdown_lines: 2441
+markdown_bytes: 207654
+actual_enterprise_trials: 0
+actual_model_trials: 0
+official_criteria_changes: 0
