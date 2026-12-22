@@ -18,6 +18,9 @@ Public visibility permits inspection. Formal code/documentation reuse licenses a
 - [Pilot results](results/README.md) — actual scripted synthetic output with trace, plan, manifest, replay; not a real benchmark of agents, employees or companies.
 - [Candidate register template](results/assessment-template.json) — all 20 candidate entries UNKNOWN. No enterprise maturity or combined score is assigned.
 
+## P1 — controlled Agent pilot and diagnostic MVP
+See [P1 live Agent and diagnosis](docs/pilot/P1-live-agent-and-diagnosis.md): isolated external-model protocol, private evidence output, eight planned scenarios per arm, offline evidence-gap report. No live model results or enterprise readiness claims.
+
 ## Quick start
 Python 3.12 tested, standard library only. No network, API keys, production systems or real business records.
 From this directory:
