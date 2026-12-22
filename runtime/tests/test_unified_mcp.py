@@ -43,7 +43,9 @@ class UnifiedTest(unittest.TestCase):
     def test_no_legacy_route(self):
         root=Path(__file__).resolve().parents[2]
         routes=json.loads((root/"vercel.json").read_text())["routes"]
-        self.assertEqual(routes[1],{"src":"^/api/(mcp|oauth_metadata)/?$","status":404})
+        self.assertEqual(routes[1]["src"],"^/api/(mcp|oauth_metadata)/?$")
+        self.assertEqual(routes[1]["status"],404)
+        self.assertIn("POST",routes[1]["methods"])
         self.assertEqual(routes[2],{"src":"^/mcp$","dest":"/api/mcp"})
         self.assertEqual(routes[3]["dest"],"/api/oauth_metadata")
         self.assertFalse(any("enterprise/mcp" in r.get("src","") for r in routes))
