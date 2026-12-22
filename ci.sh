@@ -12,3 +12,7 @@ python3 -m aent.runner verify --out "$scratch/pilot"
 python3 -m aent.assessment init --scope MFG-Q2-PILOT --out "$scratch/assessment.json"
 python3 -m aent.assessment validate --file "$scratch/assessment.json"
 python3 -m aent.runner verify --out ../results/reference-20261222
+python3 -m pilot.live plan --arm baseline --arm candidate --out "$scratch/live-plan.json"
+python3 -m pilot.diagnosis init --scope MFG-Q2-PILOT --out "$scratch/private-register.json"
+python3 -m pilot.diagnosis report --register "$scratch/private-register.json" --out "$scratch/diagnosis"
+test -s "$scratch/diagnosis/diagnosis.html"
