@@ -21,3 +21,5 @@ secrets/
 *.parquet
 *.xlsx
 *.csv
+node_modules/
+public/auth.bundle.js

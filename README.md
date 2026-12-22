@@ -1,6 +1,8 @@
 # Agent-Ready Enterprise (AEnt) — Engineering prototype v0.1
 WORKING_DRAFT / NON-NORMATIVE / NOT_CERTIFIABLE · 2026-12-22
 
+ 
+Official website: [aent.world2.co](https://aent.world2.co) · [MCP](https://aent.world2.co/mcp).
 This is the independent public research-methods repository for Agent-Ready Enterprise. It is not part of the active ARE specification, product assessment, research claim registry or production service. The separation is recorded in [ADR-001](architecture/ADR-001-repository-boundary.md); [migration provenance](architecture/migration-provenance.json) pins the source draft. ARE profiles and original evidence are unchanged. The English ADR/runtime docs guide engineering; the original Chinese domain documents are independent draft discussions, not translated ARE standards.
 
 ## Operating model
@@ -61,3 +63,10 @@ Open `http://127.0.0.1:8765`. Private local evidence metadata, 20 candidate crit
 ### P3 — Agent-native service
 
 See [public service and synthetic trial authorization](docs/pilot/P3-agent-native-service.md). Public Web catalog and Streamable HTTP MCP expose five public methods plus eight independently declared, scoped synthetic trial tools. No internal model API. Deployment config is independent; authorized real enterprise data is not accepted online in this release.
+
+## Private implementation workspace (release gated)
+
+[Enterprise platform implementation and pilot runbook](docs/implementation/Enterprise-platform-v0.1.md).
+The distinct private MCP endpoint has tenant memberships, project revisions, evidence metadata,
+task submissions and independent review. OAuth onboarding is deliberately disabled until its
+interactive flow and cross-tenant security are verified. No real customer data is enabled.
