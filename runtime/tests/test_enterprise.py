@@ -34,7 +34,7 @@ class AccessTokenTest(unittest.TestCase):
             jwks.return_value.get_signing_key_from_jwt.return_value=SimpleNamespace(key=key.public_key())
             def header(claims,k=key):return "Bearer "+jwt.encode(claims,k,algorithm="EdDSA")
             self.assertEqual(authenticate(header(base)),"synthetic-subject")
-            for changed in [{"iss":"https://other.invalid"},{"aud":"https://aent.world2.co/mcp"},{"exp":0},{"scope":"profile"}]:
+            for changed in [{"iss":"https://other.invalid"},{"aud":"https://aent.world2.co/enterprise/mcp"},{"exp":0},{"scope":"profile"}]:
                 with self.assertRaises(PermissionError):authenticate(header({**base,**changed}))
             with self.assertRaises(PermissionError):authenticate(header(base,Ed25519PrivateKey.generate()))
             with self.assertRaises(PermissionError):authenticate(None)

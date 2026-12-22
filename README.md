@@ -67,6 +67,6 @@ See [public service and synthetic trial authorization](docs/pilot/P3-agent-nativ
 ## Private implementation workspace (release gated)
 
 [Enterprise platform implementation and pilot runbook](docs/implementation/Enterprise-platform-v0.1.md).
-The distinct private MCP endpoint has tenant memberships, project revisions, evidence metadata,
+The unified MCP endpoint at /mcp also declares seven enterprise OAuth tools for tenant memberships, project revisions, evidence metadata,
 task submissions and independent review. OAuth onboarding is deliberately disabled until its
 interactive flow and cross-tenant security are verified. No real customer data is enabled.

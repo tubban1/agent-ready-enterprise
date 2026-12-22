@@ -12,7 +12,7 @@ class ServiceTest(unittest.TestCase):
     def test_rpc(self):
         init=rpc({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}})
         self.assertEqual(init["result"]["protocolVersion"],"2025-06-18")
-        t=rpc({"jsonrpc":"2.0","id":2,"method":"tools/list"});self.assertEqual(len(t["result"]["tools"]),13)
+        t=rpc({"jsonrpc":"2.0","id":2,"method":"tools/list"});self.assertEqual(len(t["result"]["tools"]),20)
         self.assertIsNone(rpc({"jsonrpc":"2.0","method":"notifications/initialized"}))
         r=rpc({"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_synthetic_diagnosis","arguments":{}}})
         self.assertEqual(json.loads(r["result"]["content"][0]["text"])["status"],"UNASSESSED")

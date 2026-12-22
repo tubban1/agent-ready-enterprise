@@ -1,5 +1,5 @@
 import { createAuthClient } from "@neon/auth";
-const RESOURCE="https://aent.world2.co/enterprise/mcp";
+const RESOURCE="https://aent.world2.co/mcp";
 const el=id=>document.getElementById(id);
 const status=s=>{el("status").textContent=s};
 const route=document.body.dataset.page;
@@ -9,7 +9,7 @@ const b64=b=>btoa(String.fromCharCode(...b)).replaceAll("+","-").replaceAll("/",
 const random=()=>b64(crypto.getRandomValues(new Uint8Array(32)));
 let token=null,client,config,project=null;
 async function call(name,args={}){
- const r=await fetch("/enterprise/mcp",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json, text/event-stream","Authorization":"Bearer "+token},body:JSON.stringify({jsonrpc:"2.0",id:crypto.randomUUID(),method:"tools/call",params:{name,arguments:args}})});
+ const r=await fetch("/mcp",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json, text/event-stream","Authorization":"Bearer "+token},body:JSON.stringify({jsonrpc:"2.0",id:crypto.randomUUID(),method:"tools/call",params:{name,arguments:args}})});
  if(r.status===401){token=null;throw Error("Authorization expired. Sign in again.")}
  if(!r.ok)throw Error("Workspace unavailable");
  const j=await r.json();if(j.error||j.result?.isError)throw Error(j.result?.content?.[0]?.text??"Request failed");

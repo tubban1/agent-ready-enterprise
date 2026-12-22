@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 import os, re, uuid, json
 from workbench.server import CRITERIA,TASKS
 from workbench.service import connect
-RESOURCE="https://aent.world2.co/enterprise/mcp"
+RESOURCE="https://aent.world2.co/mcp"
 
 def authenticate(header):
     import jwt
@@ -14,10 +14,10 @@ def authenticate(header):
     if not header or not header.startswith("Bearer "):raise PermissionError("OAuth bearer required")
     try:
         token=header[7:]
-        if len(token)>16000:raise ValueError()
+        if len(token)>16000 or token.count(".")!=2:raise ValueError()
         key=jwt.PyJWKClient(jwks,timeout=5).get_signing_key_from_jwt(token)
         claims=jwt.decode(token,key.key,algorithms=["EdDSA"],audience=RESOURCE,issuer=issuer,
-                          options={"require":["exp","iss","aud","sub","scope"]})
+                          options={"require":["exp","iss","aud","sub","scope"],"strict_aud":True})
         if not isinstance(claims["sub"],str) or not claims["sub"] or not isinstance(claims["scope"],str) or "openid" not in claims["scope"].split():raise ValueError()
         return claims["sub"]
     except Exception:raise PermissionError("Invalid enterprise OAuth access token") from None

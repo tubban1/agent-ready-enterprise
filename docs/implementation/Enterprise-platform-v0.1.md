@@ -2,10 +2,7 @@
 
 **Status: candidate implementation, no certification, customer onboarding HOLD.**
 
-Canonical public entry: https://aent.world2.co. Public research MCP stays at /mcp.
-Private enterprise MCP: /enterprise/mcp (disabled by default). OAuth protected-resource
-metadata: /.well-known/oauth-protected-resource/enterprise/mcp. These are different
-resources, so the existing synthetic research credentials cannot access enterprise data.
+Canonical website: https://aent.world2.co. The sole MCP endpoint is /mcp for public research, synthetic trials and enterprise OAuth tools. OAuth protected-resource metadata: /.well-known/oauth-protected-resource/mcp. Tool dispatch separates opaque trial grants from signed enterprise tokens; tenant membership is checked independently. The legacy endpoint is removed without redirect.
 
 ## Implementation workflow
 1. Obtain written pilot authorization from a named enterprise owner, independent reviewer,
@@ -31,9 +28,7 @@ with a negative cross-tenant test before onboarding any customer.
 Neon managed Better Auth is the issuer. Configure an application-owned login and consent page
 using the supported SDK and signed authorization query. Configure the issuer and JWKS with
 ENTERPRISE_OAUTH_ISSUER and ENTERPRISE_OAUTH_JWKS. Access token validation requires signature,
-exact issuer, exact resource audience, subject, expiration and openid scope. No access token
-is accepted from the public trial endpoint. OAuth discovery and endpoint are deliberately disabled
-unless ENTERPRISE_OAUTH_ENABLED=true. Do not enable until login, consent, PKCE, expiry, invalid
+exact issuer, exact resource audience, subject, expiration and openid scope. Enterprise access tokens cannot act as synthetic trial grants. Discovery can advertise the resource, but enterprise operations and workspace onboarding are deliberately disabled unless ENTERPRISE_OAUTH_ENABLED=true. Do not enable until login, consent, PKCE, expiry, invalid
 audience, revocation/membership removal, two-user review and cross-tenant denial have been tested.
 OAuth access tokens may remain valid until expiry; membership and authorization checks enforce
 application revocation immediately. Do not log bearer tokens or store them in browser localStorage.
