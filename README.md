@@ -53,3 +53,7 @@ Read the first line (task). Submit JSON lines, e.g. `{"action":"catalog.read"}`,
 `cd runtime && python3 -m workbench.server --scope MFG-RFQ-001 --store ~/aent-local/MFG-RFQ-001.json`
 
 Open `http://127.0.0.1:8765`. Private local evidence metadata, 20 candidate criteria, 30 implementation tasks, and report / JSON export. See [pilot enrollment and privacy limits](docs/pilot/P2-workbench-and-enrollment.md).
+
+### P2.1 — activation and proposed MCP boundary
+
+[Model preflight / fail-closed batch and pilot activation gates](docs/pilot/P2-workbench-and-enrollment.md#activation-gates-p21). [ADR-002 proposed independent AEnt MCP service](architecture/ADR-002-mcp-service-boundary.md). No MCP deployment or real enterprise/model result is implied.

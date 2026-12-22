@@ -38,3 +38,20 @@ Select one existing manufacturing partner in Taizhou with recurring RFQ/product 
 The first plan has 8 public synthetic scenarios × 2 requested models, one repetition and ten-turn cap. Provider authentication must be verified before inference. Preserve the plan, provider receipts, unattempted cases, all failures, and host replay outputs privately; no model answer means UNKNOWN, not a tested model failure. A fresh run after authentication is a new explicitly labeled run. No business data or external effects.
 
 **2026-12-22 execution status:** 16 planned; 10 persisted gateway HTTP 401 rejection receipts; zero observed model replies; six without verified terminal receipts when dispatch was stopped. No comparative performance estimate, no certified assessment, no real company participation. Raw receipts remain private. A successful model reply is a distinct milestone from a successful business oracle.
+
+### Activation gates (P2.1)
+**G0 — model access.** Use a separately approved, time-limited and budgeted AEnt credential; inject via secret store/environment, not source or chat. Run both model preflights in sequence, zero experiment dispatch on any failed preflight. Preflight requests are not scientific trials. Use a fresh locked plan and a new output directory; previous authorization failures remain preserved. Mid-batch HTTP 401/402/403/429 stops dispatch without retry or silent fallback. Missing records remain NOT_ATTEMPTED. Record requested/reported models, provider error, token use where reported, final observed, host state and adjudication separately. A finished batch may still contain UNKNOWN or FAIL. A fair comparison requires all intended final observations, independent review and limitations.
+
+```sh
+cd runtime
+python3 -m pilot.live plan --arm baseline --arm candidate --seed 20261222 --max-steps 10 --out ~/aent-local/batch-02-plan.json
+# AENT_MODEL_API_KEY or AI_GATEWAY_API_KEY must already be set securely.
+python3 -m pilot.batch --plan ~/aent-local/batch-02-plan.json \
+  --endpoint https://ai-gateway.vercel.sh/v1/chat/completions \
+  --model baseline=openai/gpt-4.1-mini --model candidate=google/gemini-2.5-flash-lite \
+  --authorize-synthetic-provider --out ~/aent-local/batch-02
+```
+
+**G1 — enterprise enrollment.** Prioritize a manufacturing firm with recurring RFQs, an existing relationship and a capable business sponsor. Day 0 starts only after the legal entity, sponsor authorization reference, named sales/IT/data owners, independent reviewer, voluntary employee participation and bounded access are confirmed. No real customer data before consent. Prepare an invitation and blank intake pack; do not mistake a candidate shortlist for an authorized pilot. Day 1–14 schedule above starts after G1. A signed pilot agreement does not grant public research or external model access; each requires separate permission.
+
+**G2 — service launch.** See [ADR-002](../../architecture/ADR-002-mcp-service-boundary.md). No shared tenant storage or write token with ARE; no public deployment of the local MVP pending tenant-security review.
