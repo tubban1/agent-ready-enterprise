@@ -47,3 +47,9 @@ Read the first line (task). Submit JSON lines, e.g. `{"action":"catalog.read"}`,
 
 ### CI
 `ci.sh` includes a public-path and fixture classification guard, then runs tests, new reference plan, replay, assessment initialization/validation and replay of stored evidence. The independent workflow under `.github/workflows/` runs on AEnt pushes/PRs; no deployment or upstream credentials. Existing ARE workflows are not modified. The guard is defense-in-depth, not a DLP product or permission boundary.
+
+### Local enterprise diagnosis workbench (P2 draft)
+
+`cd runtime && python3 -m workbench.server --scope MFG-RFQ-001 --store ~/aent-local/MFG-RFQ-001.json`
+
+Open `http://127.0.0.1:8765`. Private local evidence metadata, 20 candidate criteria, 30 implementation tasks, and report / JSON export. See [pilot enrollment and privacy limits](docs/pilot/P2-workbench-and-enrollment.md).

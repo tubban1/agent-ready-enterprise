@@ -1,0 +1,452 @@
+{
+  "STR-T01": {
+    "domain": "strategy",
+    "operation": "筛选 5–10 个候选流程",
+    "owner_role": "事业负责人",
+    "artifact": "场景清单；T08 价值矩阵",
+    "acceptance": "客户痛点/频率/风险/替代方案逐条记录",
+    "duration": "1–2天",
+    "criteria": [
+      "ENT-STR-01"
+    ],
+    "prerequisites": [],
+    "source": "docs/strategy/03-Implementation-Framework.md"
+  },
+  "STR-T02": {
+    "domain": "strategy",
+    "operation": "冻结询价人工与规则自动化基线",
+    "owner_role": "财务+销售 owner",
+    "artifact": "T01；历史样本抽样计划；成本字典",
+    "acceptance": "相同条件、独立财务确认抽样和缺失",
+    "duration": "2–3天",
+    "criteria": [
+      "ENT-STR-01"
+    ],
+    "prerequisites": [
+      "STR-T01"
+    ],
+    "source": "docs/strategy/03-Implementation-Framework.md"
+  },
+  "STR-T03": {
+    "domain": "strategy",
+    "operation": "验证客户 Agent 渠道",
+    "owner_role": "销售负责人",
+    "artifact": "人/Agent 同条件模拟询价和转接记录",
+    "acceptance": "能澄清，无委托不成交；无实际客户则仅合成",
+    "duration": "2天",
+    "criteria": [
+      "ENT-STR-02"
+    ],
+    "prerequisites": [
+      "STR-T02"
+    ],
+    "source": "docs/strategy/03-Implementation-Framework.md"
+  },
+  "STR-T04": {
+    "domain": "strategy",
+    "operation": "编制组合预算及敏感性",
+    "owner_role": "财务",
+    "artifact": "保守/基准/乐观净收益和资本约束决策",
+    "acceptance": "双人核算，关键输入可追溯、风险门不抵消",
+    "duration": "1天",
+    "criteria": [
+      "ENT-STR-03"
+    ],
+    "prerequisites": [
+      "STR-T03"
+    ],
+    "source": "docs/strategy/03-Implementation-Framework.md"
+  },
+  "STR-T05": {
+    "domain": "strategy",
+    "operation": "签批试点与退出门",
+    "owner_role": "CEO",
+    "artifact": "30/60/90日路线图，责任人与 stop/scale 门",
+    "acceptance": "范围、预算、实证目标、替代方案均签批",
+    "duration": "1天",
+    "criteria": [
+      "ENT-STR-03",
+      "ENT-STR-04"
+    ],
+    "prerequisites": [
+      "STR-T04"
+    ],
+    "source": "docs/strategy/03-Implementation-Framework.md"
+  },
+  "STR-T06": {
+    "domain": "strategy",
+    "operation": "第90天复盘",
+    "owner_role": "独立财务+负责人",
+    "artifact": "T06/T09、实际差值、续投/停止记录",
+    "acceptance": "未达线如实，费用与收益不重复；不得只写PPT",
+    "duration": "1天",
+    "criteria": [
+      "ENT-STR-04"
+    ],
+    "prerequisites": [
+      "STR-T05"
+    ],
+    "source": "docs/strategy/03-Implementation-Framework.md"
+  },
+  "ORG-T01": {
+    "domain": "organization",
+    "operation": "梳理决策和效果责任",
+    "owner_role": "COO",
+    "artifact": "RACI 与任务效果清单",
+    "acceptance": "每项只有一名 accountable 主体；无孤儿任务",
+    "duration": "1–2天",
+    "criteria": [
+      "ENT-ORG-01"
+    ],
+    "prerequisites": [],
+    "source": "docs/organization/03-Implementation-Framework.md"
+  },
+  "ORG-T02": {
+    "domain": "organization",
+    "operation": "建立角色登记册",
+    "owner_role": "部门owner",
+    "artifact": "角色、principal、身份、能力、权限、预算、期限、依赖",
+    "acceptance": "不存在共用高权身份，负责人确认",
+    "duration": "1天",
+    "criteria": [
+      "ENT-ORG-01",
+      "ENT-ORG-02"
+    ],
+    "prerequisites": [
+      "ORG-T01"
+    ],
+    "source": "docs/organization/03-Implementation-Framework.md"
+  },
+  "ORG-T03": {
+    "domain": "organization",
+    "operation": "建立授权策略与审批矩阵",
+    "owner_role": "风险负责人",
+    "artifact": "T04、允许/拒绝/人工审批表",
+    "acceptance": "可追溯真实批准，默认拒绝与撤销",
+    "duration": "2天",
+    "criteria": [
+      "ENT-ORG-02"
+    ],
+    "prerequisites": [
+      "ORG-T02"
+    ],
+    "source": "docs/organization/03-Implementation-Framework.md"
+  },
+  "ORG-T04": {
+    "domain": "organization",
+    "operation": "设计事故与停用预案",
+    "owner_role": "风险+IT",
+    "artifact": "演练脚本、事件记录、备用人",
+    "acceptance": "模拟服务故障和撤销，记录实际拒绝、交接",
+    "duration": "1–2天",
+    "criteria": [
+      "ENT-ORG-03"
+    ],
+    "prerequisites": [
+      "ORG-T03"
+    ],
+    "source": "docs/organization/03-Implementation-Framework.md"
+  },
+  "ORG-T05": {
+    "domain": "organization",
+    "operation": "供应商与员工参与",
+    "owner_role": "采购/HR",
+    "artifact": "访问和退出约定、反馈/申诉与培训通知",
+    "acceptance": "权限最小化、独立通道、未授权数据不共享",
+    "duration": "1天",
+    "criteria": [
+      "ENT-ORG-04"
+    ],
+    "prerequisites": [
+      "ORG-T04"
+    ],
+    "source": "docs/organization/03-Implementation-Framework.md"
+  },
+  "ORG-T06": {
+    "domain": "organization",
+    "operation": "评审/季度再核验",
+    "owner_role": "独立审阅人",
+    "artifact": "授权事件样本、复核意见、关停或变更",
+    "acceptance": "冲突披露、关键风险无未决才推荐上线",
+    "duration": "1天",
+    "criteria": [
+      "ENT-ORG-03",
+      "ENT-ORG-04"
+    ],
+    "prerequisites": [
+      "ORG-T05"
+    ],
+    "source": "docs/organization/03-Implementation-Framework.md"
+  },
+  "OPS-T01": {
+    "domain": "operations",
+    "operation": "流程盘点与历史基线",
+    "owner_role": "销售owner",
+    "artifact": "泳道图、任务量、错误/周期/人时字典",
+    "acceptance": "现状证据可复盘，未测数据标 UNKNOWN",
+    "duration": "2天",
+    "criteria": [
+      "ENT-OPS-01"
+    ],
+    "prerequisites": [],
+    "source": "docs/operations/03-Implementation-Framework.md"
+  },
+  "OPS-T02": {
+    "domain": "operations",
+    "operation": "定义RFQ业务合同和状态机",
+    "owner_role": "流程设计+业务专家",
+    "artifact": "T03、允许状态、oracle表、执行方式矩阵",
+    "acceptance": "对正常/缺交期/拒绝/中断均有预期",
+    "duration": "2天",
+    "criteria": [
+      "ENT-OPS-02"
+    ],
+    "prerequisites": [
+      "OPS-T01"
+    ],
+    "source": "docs/operations/03-Implementation-Framework.md"
+  },
+  "OPS-T03": {
+    "domain": "operations",
+    "operation": "开发受控草稿流程",
+    "owner_role": "ENG+OPS",
+    "artifact": "只读 ERP + 隔离报价；职责接口",
+    "acceptance": "T02/T04/ARE工程验证单独，真实发送禁用",
+    "duration": "3–5天",
+    "criteria": [
+      "ENT-OPS-02",
+      "ENT-OPS-03"
+    ],
+    "prerequisites": [
+      "OPS-T02"
+    ],
+    "source": "docs/operations/03-Implementation-Framework.md"
+  },
+  "OPS-T04": {
+    "domain": "operations",
+    "operation": "执行正常/负例/故障试验",
+    "owner_role": "独立测试人",
+    "artifact": "运行账本、状态 readback、所有失败与未运行",
+    "acceptance": "共享用例全记录；安全门触发暂停",
+    "duration": "2天",
+    "criteria": [
+      "ENT-OPS-03"
+    ],
+    "prerequisites": [
+      "OPS-T03"
+    ],
+    "source": "docs/operations/03-Implementation-Framework.md"
+  },
+  "OPS-T05": {
+    "domain": "operations",
+    "operation": "经批准影子运行",
+    "owner_role": "流程owner",
+    "artifact": "脱敏任务、影子草稿、人工审核时长",
+    "acceptance": "不写生产、不替代人工发送；未知与错误记录",
+    "duration": "1–2周",
+    "criteria": [
+      "ENT-OPS-03",
+      "ENT-OPS-04"
+    ],
+    "prerequisites": [
+      "OPS-T04"
+    ],
+    "source": "docs/operations/03-Implementation-Framework.md"
+  },
+  "OPS-T06": {
+    "domain": "operations",
+    "operation": "真实业务复盘",
+    "owner_role": "财务+业务owner",
+    "artifact": "T05/T06、成本与质量对照、去留",
+    "acceptance": "全部尝试分母及反例，独立审阅",
+    "duration": "1天",
+    "criteria": [
+      "ENT-OPS-04"
+    ],
+    "prerequisites": [
+      "OPS-T05"
+    ],
+    "source": "docs/operations/03-Implementation-Framework.md"
+  },
+  "WRF-T01": {
+    "domain": "workforce",
+    "operation": "建立岗位能力模型",
+    "owner_role": "HR+销售经理",
+    "artifact": "销售员/审批人/流程设计者三个角色的任务与风险矩阵",
+    "acceptance": "明确最低岗位能力，非所有人都要编程",
+    "duration": "1天",
+    "criteria": [
+      "ENT-WRF-01"
+    ],
+    "prerequisites": [],
+    "source": "docs/workforce/03-Implementation-Framework.md"
+  },
+  "WRF-T02": {
+    "domain": "workforce",
+    "operation": "取得参与许可和匿名基线",
+    "owner_role": "HR/员工代表",
+    "artifact": "知情协议、匿名ID、平行题组和评分rubric",
+    "acceptance": "可退出、数据隔离、评分人不参与人事决策",
+    "duration": "1天",
+    "criteria": [
+      "ENT-WRF-01",
+      "ENT-WRF-02"
+    ],
+    "prerequisites": [
+      "WRF-T01"
+    ],
+    "source": "docs/workforce/03-Implementation-Framework.md"
+  },
+  "WRF-T03": {
+    "domain": "workforce",
+    "operation": "工作样本前测",
+    "owner_role": "独立培训评估员",
+    "artifact": "任务合同、判断、核验记录与未参加分母",
+    "acceptance": "固定Agent配置；观测技能而非课程出勤",
+    "duration": "1天",
+    "criteria": [
+      "ENT-WRF-02"
+    ],
+    "prerequisites": [
+      "WRF-T02"
+    ],
+    "source": "docs/workforce/03-Implementation-Framework.md"
+  },
+  "WRF-T04": {
+    "domain": "workforce",
+    "operation": "开展任务型实训",
+    "owner_role": "教练",
+    "artifact": "目标/权限、澄清、验证、异常接管四模块",
+    "acceptance": "只用虚构数据；每模块实操、错误复盘",
+    "duration": "2–3天",
+    "criteria": [
+      "ENT-WRF-02",
+      "ENT-WRF-03"
+    ],
+    "prerequisites": [
+      "WRF-T03"
+    ],
+    "source": "docs/workforce/03-Implementation-Framework.md"
+  },
+  "WRF-T05": {
+    "domain": "workforce",
+    "operation": "盲评后测与留出复测",
+    "owner_role": "独立评审",
+    "artifact": "匹配题组、评分差异、关键安全遗漏",
+    "acceptance": "保留所有尝试和负结果，个人仅私密反馈",
+    "duration": "1天+2–4周复测",
+    "criteria": [
+      "ENT-WRF-03",
+      "ENT-WRF-04"
+    ],
+    "prerequisites": [
+      "WRF-T04"
+    ],
+    "source": "docs/workforce/03-Implementation-Framework.md"
+  },
+  "WRF-T06": {
+    "domain": "workforce",
+    "operation": "工作负担和岗位反馈",
+    "owner_role": "HR/员工代表",
+    "artifact": "匿名团队报告和后续支持",
+    "acceptance": "聚合小样本保护；独立申诉和退出",
+    "duration": "1天",
+    "criteria": [
+      "ENT-WRF-04"
+    ],
+    "prerequisites": [
+      "WRF-T05"
+    ],
+    "source": "docs/workforce/03-Implementation-Framework.md"
+  },
+  "KNW-T01": {
+    "domain": "knowledge",
+    "operation": "列出RFQ知识资产",
+    "owner_role": "产品+销售owner",
+    "artifact": "知识目录、权威源与访问分级",
+    "acceptance": "产品、价格、库存、交期、例外、术语逐条owner",
+    "duration": "1–2天",
+    "criteria": [
+      "ENT-KNW-01"
+    ],
+    "prerequisites": [],
+    "source": "docs/knowledge/03-Implementation-Framework.md"
+  },
+  "KNW-T02": {
+    "domain": "knowledge",
+    "operation": "整理术语和规则",
+    "owner_role": "领域专家",
+    "artifact": "条目ID、定义/单位、版本及适用边界",
+    "acceptance": "专家复核，明确未知与不可形式化项",
+    "duration": "2天",
+    "criteria": [
+      "ENT-KNW-01",
+      "ENT-KNW-02"
+    ],
+    "prerequisites": [
+      "KNW-T01"
+    ],
+    "source": "docs/knowledge/03-Implementation-Framework.md"
+  },
+  "KNW-T03": {
+    "domain": "knowledge",
+    "operation": "发布版本与废止",
+    "owner_role": "知识owner",
+    "artifact": "生效时点、来源、替代关系和发布记录",
+    "acceptance": "历史/当前可区分，旧版本不被无声覆盖",
+    "duration": "1–2天",
+    "criteria": [
+      "ENT-KNW-02"
+    ],
+    "prerequisites": [
+      "KNW-T02"
+    ],
+    "source": "docs/knowledge/03-Implementation-Framework.md"
+  },
+  "KNW-T04": {
+    "domain": "knowledge",
+    "operation": "建立授权查询和证据",
+    "owner_role": "ENG+知识owner",
+    "artifact": "只读知识访问、来源、权限/完整性测试",
+    "acceptance": "不强制RAG；含无权限与断源负例",
+    "duration": "2–4天",
+    "criteria": [
+      "ENT-KNW-03"
+    ],
+    "prerequisites": [
+      "KNW-T03"
+    ],
+    "source": "docs/knowledge/03-Implementation-Framework.md"
+  },
+  "KNW-T05": {
+    "domain": "knowledge",
+    "operation": "测试冲突和专家裁决",
+    "owner_role": "独立领域审阅人",
+    "artifact": "冲突案例、升级/更正、复验记录",
+    "acceptance": "未知不猜测，当前规则不泄漏秘密成本",
+    "duration": "1–2天",
+    "criteria": [
+      "ENT-KNW-03",
+      "ENT-KNW-04"
+    ],
+    "prerequisites": [
+      "KNW-T04"
+    ],
+    "source": "docs/knowledge/03-Implementation-Framework.md"
+  },
+  "KNW-T06": {
+    "domain": "knowledge",
+    "operation": "持续维护",
+    "owner_role": "知识owner",
+    "artifact": "知识过期预警、变更SLA、月度核验",
+    "acceptance": "过期/未更新任务明确受影响，不承诺全覆盖",
+    "duration": "按月",
+    "criteria": [
+      "ENT-KNW-04"
+    ],
+    "prerequisites": [
+      "KNW-T05"
+    ],
+    "source": "docs/knowledge/03-Implementation-Framework.md"
+  }
+}
