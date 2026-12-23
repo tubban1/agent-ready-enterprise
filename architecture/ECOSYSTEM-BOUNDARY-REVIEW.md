@@ -1,0 +1,9 @@
+# Agent-Ready ecosystem boundary review — 2026-12-23
+
+Status: **PROPOSED**. Existing [repository ADR](ADR-001-repository-boundary.md) and [MCP ADR](ADR-002-mcp-service-boundary.md) remain unchanged. Enterprise is an Applications domain, not the umbrella; its independent release, OAuth resource and data custody remain authoritative.
+
+The [global topology review](https://github.com/tubban1/agent-ready-engineering/blob/b25e9095062056cdef76927470f7092d58ed7904/docs/research/ecosystem/unified/restructure/ADR-002-REPOSITORY-TOPOLOGY.md) inventories this source snapshot `5e2b40e6579c8ef850efa75864584e5634f75611` alongside ARE. It recommends five logical buckets, not automatic creation of five physical repositories. The present enterprise-only service remains in place. Whether to rename this repository to agent-ready-applications requires an explicit approval after a second operational domain, reusable shared release boundaries, full external-client inventory and successful isolation tests. A separate catalog with this service retained as a leaf is the preferred alternative today.
+
+No runtime paths, origin allowlist, token audience, database, lockfile, evidence or upstream specification pins have been changed. The sole current production MCP resource remains https://aent.world2.co/mcp. No new public provider hostname should appear in project metadata. Enterprise evidence, especially negative and blocked outcomes, stays with the original commit and applicable private-data controls. Independent assessment and commercial service delivery are distinct responsibilities.
+
+Before any repository rename or public routing change, obtain owner approval, prove build-root parity and Git history/CI integrations, test audience and tenant isolation plus real clients, verify client re-consent and rollback. No production migration is authorized by this document.
