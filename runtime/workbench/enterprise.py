@@ -31,6 +31,9 @@ def label(value,limit=100):
 def fresh():
     return {"evidence":{},"tasks":{t:{"status":"TODO"} for t in TASKS}}
 def transition(state,role,subject,operation,args,authorized=frozenset()):
+    if operation in {"propose_plan","approve_plan"}:
+        from workbench.plan import plan_transition
+        return plan_transition(state,role,subject,operation,args,authorized)
     if operation=="attach_evidence":
         if role!="IMPLEMENTER":raise PermissionError("Implementer role required")
         criterion=args["criterion"]
