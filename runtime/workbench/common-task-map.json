@@ -1,0 +1,271 @@
+{
+  "status": "CANDIDATE_CROSSWALK_ONLY",
+  "source": "https://github.com/tubban1/agent-ready/blob/aa015f65eb07f9cc8557c92d08baf402c3728d99/methodology/COMMON_REQUIREMENTS.md",
+  "source_revision": "aa015f65eb07f9cc8557c92d08baf402c3728d99",
+  "mapping": {
+    "STR-T01": {
+      "common_requirements": [
+        "CR-01",
+        "CR-02",
+        "CR-10"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#STR-T01"
+    },
+    "STR-T02": {
+      "common_requirements": [
+        "CR-01",
+        "CR-09",
+        "CR-10"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#STR-T02"
+    },
+    "STR-T03": {
+      "common_requirements": [
+        "CR-03",
+        "CR-05",
+        "CR-06",
+        "CR-07",
+        "CR-12"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#STR-T03"
+    },
+    "STR-T04": {
+      "common_requirements": [
+        "CR-06",
+        "CR-09",
+        "CR-10"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#STR-T04"
+    },
+    "STR-T05": {
+      "common_requirements": [
+        "CR-01",
+        "CR-06",
+        "CR-10",
+        "CR-11",
+        "CR-12"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#STR-T05"
+    },
+    "STR-T06": {
+      "common_requirements": [
+        "CR-09",
+        "CR-10",
+        "CR-11"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#STR-T06"
+    },
+    "ORG-T01": {
+      "common_requirements": [
+        "CR-02",
+        "CR-05",
+        "CR-12"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#ORG-T01"
+    },
+    "ORG-T02": {
+      "common_requirements": [
+        "CR-02",
+        "CR-06",
+        "CR-12",
+        "CR-14"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#ORG-T02"
+    },
+    "ORG-T03": {
+      "common_requirements": [
+        "CR-06",
+        "CR-12",
+        "CR-13"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#ORG-T03"
+    },
+    "ORG-T04": {
+      "common_requirements": [
+        "CR-06",
+        "CR-08",
+        "CR-11",
+        "CR-12"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#ORG-T04"
+    },
+    "ORG-T05": {
+      "common_requirements": [
+        "CR-06",
+        "CR-11",
+        "CR-12",
+        "CR-13"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#ORG-T05"
+    },
+    "ORG-T06": {
+      "common_requirements": [
+        "CR-06",
+        "CR-09",
+        "CR-11"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#ORG-T06"
+    },
+    "OPS-T01": {
+      "common_requirements": [
+        "CR-01",
+        "CR-02",
+        "CR-09",
+        "CR-10"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#OPS-T01"
+    },
+    "OPS-T02": {
+      "common_requirements": [
+        "CR-05",
+        "CR-06",
+        "CR-07",
+        "CR-08",
+        "CR-14"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#OPS-T02"
+    },
+    "OPS-T03": {
+      "common_requirements": [
+        "CR-05",
+        "CR-06",
+        "CR-07",
+        "CR-12",
+        "CR-14"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#OPS-T03"
+    },
+    "OPS-T04": {
+      "common_requirements": [
+        "CR-06",
+        "CR-07",
+        "CR-08",
+        "CR-09"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#OPS-T04"
+    },
+    "OPS-T05": {
+      "common_requirements": [
+        "CR-06",
+        "CR-07",
+        "CR-09",
+        "CR-10",
+        "CR-12",
+        "CR-13"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#OPS-T05"
+    },
+    "OPS-T06": {
+      "common_requirements": [
+        "CR-09",
+        "CR-10",
+        "CR-11"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#OPS-T06"
+    },
+    "WRF-T01": {
+      "common_requirements": [
+        "CR-02",
+        "CR-05",
+        "CR-06",
+        "CR-12"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#WRF-T01"
+    },
+    "WRF-T02": {
+      "common_requirements": [
+        "CR-06",
+        "CR-09",
+        "CR-13"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#WRF-T02"
+    },
+    "WRF-T03": {
+      "common_requirements": [
+        "CR-05",
+        "CR-09",
+        "CR-12"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#WRF-T03"
+    },
+    "WRF-T04": {
+      "common_requirements": [
+        "CR-07",
+        "CR-08",
+        "CR-09",
+        "CR-12",
+        "CR-13"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#WRF-T04"
+    },
+    "WRF-T05": {
+      "common_requirements": [
+        "CR-09",
+        "CR-12",
+        "CR-13"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#WRF-T05"
+    },
+    "WRF-T06": {
+      "common_requirements": [
+        "CR-10",
+        "CR-11",
+        "CR-12",
+        "CR-13"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#WRF-T06"
+    },
+    "KNW-T01": {
+      "common_requirements": [
+        "CR-02",
+        "CR-03",
+        "CR-04"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#KNW-T01"
+    },
+    "KNW-T02": {
+      "common_requirements": [
+        "CR-04",
+        "CR-09",
+        "CR-12"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#KNW-T02"
+    },
+    "KNW-T03": {
+      "common_requirements": [
+        "CR-04",
+        "CR-11"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#KNW-T03"
+    },
+    "KNW-T04": {
+      "common_requirements": [
+        "CR-03",
+        "CR-04",
+        "CR-06",
+        "CR-09",
+        "CR-13"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#KNW-T04"
+    },
+    "KNW-T05": {
+      "common_requirements": [
+        "CR-04",
+        "CR-06",
+        "CR-08",
+        "CR-12",
+        "CR-13"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#KNW-T05"
+    },
+    "KNW-T06": {
+      "common_requirements": [
+        "CR-04",
+        "CR-08",
+        "CR-11",
+        "CR-14"
+      ],
+      "acceptance_ref": "runtime/workbench/tasks.json#KNW-T06"
+    }
+  }
+}

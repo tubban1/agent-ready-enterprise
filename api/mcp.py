@@ -19,7 +19,7 @@ def rpc(message,auth=None):
     try:
         if method=="initialize":
             version=params.get("protocolVersion")
-            result={"protocolVersion":version if version in VERSIONS else "2025-11-25","capabilities":{"tools":{"listChanged":False}},"serverInfo":{"name":"agent-ready-enterprise","version":"0.1.2"},"instructions":"Unified AEnt: public methods, scoped synthetic trials, and tenant-enrolled enterprise OAuth tools. Enterprise onboarding remains release-gated. No model API."}
+            result={"protocolVersion":version if version in VERSIONS else "2025-11-25","capabilities":{"tools":{"listChanged":False}},"serverInfo":{"name":"agent-ready-enterprise","version":"0.1.2"},"instructions":"Unified AEnt: public methods, scoped synthetic trials, and tenant-enrolled enterprise OAuth tools. Enterprise onboarding remains release-gated. Public implementation: https://agentready.world2.co/methodology/; retrieve list_implementation_tasks for CR references. Keep private files in the authorized host. No model API."}
         elif method=="ping":result={}
         elif method=="tools/list":result={"tools":TOOLS}
         elif method=="tools/call":
