@@ -111,6 +111,7 @@ def trial_call(name,args,auth):
         return {"trial_id":rid,"revision":revision+1,"response":response}
 def tool(name,args,auth=None):
     if not isinstance(args,dict):raise ValueError("Arguments must be object")
+    if name=="get_diagnosis_method":return {"status":"WORKING_DRAFT","methodology":"https://agentready.world2.co/methodology/","steps":["inventory","assessment","design","implementation","verification","publication","evolution"],"criteria":CRITERIA,"tasks":COMMON_TASKS,"engineering":"ARE_REFERENCE_ONLY","evidence_policy":"Keep private records in the authorized host; missing evidence remains UNKNOWN; independent review required.","implementation_authorized":False}
     if name=="list_domains":return {"domains":DOMAINS,"engineering":"ARE_REFERENCE_ONLY"}
     if name=="get_criterion":return {"id":args["criterion_id"],**CRITERIA[args["criterion_id"]]}
     if name=="list_implementation_tasks":
@@ -126,6 +127,7 @@ def trial_spec(name,description,extra=None,read=False):
     props={"trial_id":STR,"revision":REV,**(extra or {})}
     return spec(name,description+" Requires a scoped synthetic trial Bearer token. No external effects.",props,list(props),read)
 TOOLS=[
+ spec("get_diagnosis_method","Retrieve the enterprise diagnosis method, candidate criteria and mapped implementation tasks. No customer input, account or data upload required. Apply in the authorized host; not a verified assessment."),
  spec("list_domains","List five candidate enterprise domains and the independent ARE engineering reference."),
  spec("get_criterion","Read a candidate assessment criterion by ID.",{"criterion_id":{"type":"string","enum":list(CRITERIA)}},["criterion_id"]),
  spec("list_implementation_tasks","Read existing implementation task templates, evidence requirements and cross-domain CR planning references. No formal criteria added. Use https://agentready.world2.co/methodology/ for local Profile and implementation; do not transmit private records.",{"domain":{"type":"string","enum":list(DOMAINS)}}),

@@ -12,8 +12,8 @@ class UnifiedTest(unittest.TestCase):
     def call(self,name,args=None,auth=None):
         return rpc({"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":name,"arguments":args or {}}},auth)
     def test_catalog_and_opaque_grant(self):
-        self.assertEqual(len(TOOLS),22)
-        self.assertEqual(len({t["name"] for t in TOOLS}),22)
+        self.assertEqual(len(TOOLS),23)
+        self.assertEqual(len({t["name"] for t in TOOLS}),23)
         self.assertFalse(self.call("list_domains")["result"]["isError"])
         with patch("workbench.enterprise_tools.execute") as execute:
             for auth in [None,"Bearer "+("s"*64),"Basic something"]:
@@ -85,3 +85,14 @@ class PlanDispatchTest(unittest.TestCase):
                     self.assertFalse(t.call(name,args,"Bearer a.b.c")["result"]["isError"])
                     execute.assert_called_once_with("verified",name,args)
                     self.assertTrue(t.call(name,{**args,"subject":"spoof"},"Bearer a.b.c")["result"]["isError"])
+
+class PublicDiagnosisTest(unittest.TestCase):
+    def test_method(self):
+        t=UnifiedTest()
+        r=t.call("get_diagnosis_method")["result"]
+        self.assertFalse(r["isError"])
+        v=json.loads(r["content"][0]["text"])
+        self.assertEqual(len(v["tasks"]),30)
+        self.assertEqual(len(v["criteria"]),20)
+        self.assertFalse(v["implementation_authorized"])
+        self.assertTrue(t.call("get_diagnosis_method",{"customer_data":"private"})["result"]["isError"])
