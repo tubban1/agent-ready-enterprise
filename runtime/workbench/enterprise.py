@@ -48,6 +48,9 @@ def transition(state,role,subject,operation,args,authorized=frozenset()):
         return {"evidence_id":eid}
     tid=args["task_id"]
     if tid not in TASKS:raise ValueError("Unknown task")
+    plan=state.get("plan")
+    if not plan or plan["status"]!="APPROVED" or tid not in plan["task_ids"]:raise PermissionError("Approved task plan required")
+    if not set(TASKS[tid]["criteria"])<=authorized:raise PermissionError("Active task authorization required")
     task=state["tasks"][tid]
     if operation=="submit_task":
         if role!="IMPLEMENTER":raise PermissionError("Implementer role required")
