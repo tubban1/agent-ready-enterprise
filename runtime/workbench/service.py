@@ -116,7 +116,9 @@ def tool(name,args,auth=None):
     if name=="get_criterion":return {"id":args["criterion_id"],**CRITERIA[args["criterion_id"]]}
     if name=="list_implementation_tasks":
         d=args.get("domain");return {k:v for k,v in COMMON_TASKS.items() if d is None or v["domain"]==d}
-    if name=="get_synthetic_diagnosis":return report(template("PUBLIC-SYNTHETIC-DEMO"))
+    if name=="get_synthetic_diagnosis":
+        from workbench.shared_diagnosis import synthetic_diagnosis
+        return synthetic_diagnosis(args.get("case","manufacturing"),TASKS,COMMON_MAP["mapping"])
     if name=="list_benchmark_cases":return {"cases":list(IDS),"blinded":False,"fixture_class":"PUBLIC_SYNTHETIC"}
     return trial_call(name,args,auth)
 
@@ -131,7 +133,7 @@ TOOLS=[
  spec("list_domains","List five candidate enterprise domains and the independent ARE engineering reference."),
  spec("get_criterion","Read a candidate assessment criterion by ID.",{"criterion_id":{"type":"string","enum":list(CRITERIA)}},["criterion_id"]),
  spec("list_implementation_tasks","Read existing implementation task templates, evidence requirements and cross-domain CR planning references. No formal criteria added. Use https://agentready.world2.co/methodology/ for local Profile and implementation; do not transmit private records.",{"domain":{"type":"string","enum":list(DOMAINS)}}),
- spec("get_synthetic_diagnosis","Generate a public synthetic evidence-gap report. No real enterprise score."),
+ spec("get_synthetic_diagnosis","Generate shared diagnostic report and candidate opportunity review for a public synthetic case. No private data or real enterprise score.",{"case":{"type":"string","enum":["opc","sme","manufacturing"]}}),
  spec("list_benchmark_cases","List eight public synthetic RFQ scenarios; not blind."),
  spec("start_trial","Start or retrieve one isolated scenario for the verified participant. Scoped Bearer authorization is required.",{"case_id":{"type":"string","enum":list(IDS)}},["case_id"],False),
  trial_spec("catalog_read","Read the synthetic product catalog; records a trial action."),
