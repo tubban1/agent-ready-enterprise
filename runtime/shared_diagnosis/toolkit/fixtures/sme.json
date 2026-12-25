@@ -1,0 +1,112 @@
+{
+  "id": "sme-synthetic",
+  "revision": "fixture-v1",
+  "owner": "fictional-owner",
+  "reviewer": "PENDING independent qualified review",
+  "primary_domain": "dom:enterprise",
+  "secondary_domains": [],
+  "context": {
+    "scale": "SME",
+    "audience": "restricted",
+    "effect": "read",
+    "risk": "moderate",
+    "data_classification": "PUBLIC_SYNTHETIC"
+  },
+  "condition": {
+    "C": "sme fixture v1",
+    "A": "reference program; no model",
+    "T": "sme bounded example",
+    "E": "offline synthetic JSON",
+    "P": "synthetic read or isolated draft; no external effect",
+    "B": "one deterministic task; no cost claim",
+    "K": "fixed literal expected outcome; not blind"
+  },
+  "resources": [
+    {
+      "id": "orders",
+      "form": "tabular-file",
+      "owner": "fictional-owner",
+      "revision": "fixture-v1",
+      "access": "restricted",
+      "source_ref": "cases.json (synthetic representation)"
+    },
+    {
+      "id": "warehouse",
+      "form": "database",
+      "owner": "fictional-owner",
+      "revision": "fixture-v1",
+      "access": "restricted",
+      "source_ref": "cases.json (synthetic representation)"
+    },
+    {
+      "id": "owner",
+      "form": "person-service",
+      "owner": "fictional-owner",
+      "revision": "fixture-v1",
+      "access": "restricted",
+      "source_ref": "cases.json (synthetic representation)"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "step-orders",
+      "interaction": "local-file",
+      "resources": [
+        "orders"
+      ],
+      "effect": "read",
+      "owner": "fictional-owner",
+      "acceptance": "verify actual task output against expected; do not claim access to real resource"
+    },
+    {
+      "id": "step-warehouse",
+      "interaction": "api",
+      "resources": [
+        "warehouse"
+      ],
+      "effect": "read",
+      "owner": "fictional-owner",
+      "acceptance": "verify actual task output against expected; do not claim access to real resource"
+    },
+    {
+      "id": "step-owner",
+      "interaction": "manual",
+      "resources": [
+        "owner"
+      ],
+      "effect": "read",
+      "owner": "fictional-owner",
+      "acceptance": "verify actual task output against expected; do not claim access to real resource"
+    }
+  ],
+  "applicable": {
+    "CR-01": "Planning relevance for this synthetic task; evidence not run by profile tool",
+    "CR-02": "Planning relevance for this synthetic task; evidence not run by profile tool",
+    "CR-03": "Planning relevance for this synthetic task; evidence not run by profile tool",
+    "CR-04": "Planning relevance for this synthetic task; evidence not run by profile tool",
+    "CR-05": "Planning relevance for this synthetic task; evidence not run by profile tool",
+    "CR-06": "Planning relevance for this synthetic task; evidence not run by profile tool",
+    "CR-07": "Planning relevance for this synthetic task; evidence not run by profile tool",
+    "CR-08": "Planning relevance for this synthetic task; evidence not run by profile tool",
+    "CR-09": "Planning relevance for this synthetic task; evidence not run by profile tool",
+    "CR-10": "Planning relevance for this synthetic task; evidence not run by profile tool",
+    "CR-11": "Planning relevance for this synthetic task; evidence not run by profile tool",
+    "CR-12": "Planning relevance for this synthetic task; evidence not run by profile tool",
+    "CR-13": "Planning relevance for this synthetic task; evidence not run by profile tool",
+    "CR-14": "Planning relevance for this synthetic task; evidence not run by profile tool"
+  },
+  "excluded": {},
+  "technical_assessments": [
+    {
+      "target": "sme",
+      "profile": "NATIVE_PILOT",
+      "revision": "current ARE authority required; no assessment performed",
+      "reason": "planning reference only"
+    }
+  ],
+  "domain_references": [
+    "AEnt candidate tasks"
+  ],
+  "conflicts": [],
+  "release": "No live capability release; authorized owner must decide separately"
+}

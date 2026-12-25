@@ -15,7 +15,7 @@ class ServiceTest(unittest.TestCase):
         t=rpc({"jsonrpc":"2.0","id":2,"method":"tools/list"});self.assertEqual(len(t["result"]["tools"]),23)
         self.assertIsNone(rpc({"jsonrpc":"2.0","method":"notifications/initialized"}))
         r=rpc({"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_synthetic_diagnosis","arguments":{}}})
-        self.assertEqual(json.loads(r["result"]["content"][0]["text"])["status"],"UNASSESSED")
+        self.assertEqual(json.loads(r["result"]["content"][0]["text"])["diagnosis"]["status"],"UNASSESSED")
     def test_auth(self):
         with self.assertRaises(PermissionError):tool("start_trial",{"case_id":"RFQ-01"})
     def test_no_false_success(self):
