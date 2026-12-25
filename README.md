@@ -5,6 +5,8 @@ WORKING_DRAFT / NON-NORMATIVE / NOT_CERTIFIABLE · 2026-12-22
 Official website: [aent.world2.co](https://aent.world2.co) · [MCP](https://aent.world2.co/mcp).
 This is the independent public research-methods repository for Agent-Ready Enterprise. It is not part of the active ARE specification, product assessment, research claim registry or production service. The separation is recorded in [ADR-001](architecture/ADR-001-repository-boundary.md); [migration provenance](architecture/migration-provenance.json) pins the source draft. ARE profiles and original evidence are unchanged. The English ADR/runtime docs guide engineering; the original Chinese domain documents are independent draft discussions, not translated ARE standards.
 
+[Shared local implementation toolkit](https://agentready.world2.co/methodology/) · [Common task crosswalk](docs/implementation/Common-task-crosswalk.md). Mixed resources are normal; use the same planning method without introducing a new engineering standard.
+
 ## Operating model
 
 - **Open research methods:** public working drafts, schemas, synthetic fixtures, scripts, limitations and peer review. No claims of certification or empirically validated enterprise readiness.
