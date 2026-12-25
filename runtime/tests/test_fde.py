@@ -15,3 +15,13 @@ class FDETests(unittest.TestCase):
         for change in (dict(status="REVOKED"),dict(status="SUSPENDED"),dict(expires_at=now),dict(criteria=[])):
             self.assertFalse(check(record={**q,**change}))
 if __name__=="__main__":unittest.main()
+
+class AssignmentTests(unittest.TestCase):
+    def test_intersection(self):
+        from unittest.mock import Mock
+        from workbench.fde import assigned_scope
+        c=Mock();c.fetchone.return_value=(["a","b"],["b","c"])
+        self.assertEqual(assigned_scope(c,"project","fde",{"b","c"}),{"b"})
+        self.assertEqual(c.execute.call_args.args[1],("project","fde"))
+        c.fetchone.return_value=None
+        with self.assertRaises(PermissionError):assigned_scope(c,"project","fde",{"b"})

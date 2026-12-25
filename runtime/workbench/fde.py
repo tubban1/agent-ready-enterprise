@@ -10,3 +10,16 @@ def eligible(qualification,subject,domain,criteria,now):
 
 def may_implement(qualification,subject,domain,criteria,customer_scope,now):
     return eligible(qualification,subject,domain,criteria,now) and set(criteria)<=customer_scope
+
+def assigned_scope(cur,project_id,subject,customer_scope):
+    """Read current trusted records; missing records deny access."""
+    cur.execute("""SELECT q.criteria,a.scope FROM aent_fde_qualifications q
+      JOIN aent_fde_assignments a ON a.subject=q.subject
+      JOIN aent_enterprise_projects p ON p.id=a.project_id
+      JOIN aent_enterprise_members o ON o.tenant=p.tenant AND o.subject=a.owner_subject AND o.role='OWNER'
+      WHERE a.project_id=%s AND q.subject=%s AND q.domain='enterprise'
+      AND q.status='ACTIVE' AND q.expires_at>now()
+      AND NOT a.revoked AND a.expires_at>now()""",(project_id,subject))
+    row=cur.fetchone()
+    if not row:raise PermissionError("Active FDE qualification and project assignment required")
+    return frozenset(customer_scope)&frozenset(row[0])&frozenset(row[1])

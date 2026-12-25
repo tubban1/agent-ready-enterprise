@@ -95,6 +95,11 @@ def execute(subject,operation,args):
         state,revision,role=row
         cur.execute("SELECT a.scope FROM aent_enterprise_authorizations a JOIN aent_enterprise_projects p ON p.id=a.project_id JOIN aent_enterprise_members o ON o.tenant=p.tenant AND o.subject=a.owner_subject AND o.role='OWNER' JOIN aent_enterprise_members r ON r.tenant=p.tenant AND r.subject=a.reviewer_subject AND r.role='REVIEWER' WHERE a.project_id=%s AND NOT a.revoked AND a.expires_at>now()",(pid,))
         approval=cur.fetchone();authorized=frozenset(approval[0]) if approval else frozenset()
+        if role=="IMPLEMENTER":
+            from workbench.fde import assigned_scope
+            authorized=assigned_scope(cur,pid,subject,authorized)
+            if not authorized:raise PermissionError("No active FDE scope")
+            if operation=="propose_plan" and any(not set(TASKS[i]["criteria"])<=authorized for i in args["task_ids"] if i in TASKS):raise PermissionError("Plan outside FDE scope")
         if operation=="get_project":
             # When enterprise approval is inactive, withhold all prior real-evidence metadata.
             if any(e["classification"]=="REAL_AUTHORIZED" and e["criterion"] not in authorized for e in state["evidence"].values()):raise PermissionError("Enterprise authorization inactive")
