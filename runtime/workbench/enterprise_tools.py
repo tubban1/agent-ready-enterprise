@@ -12,6 +12,8 @@ TOOLS=[
  tool("get_project","Read project, authorization status, tasks and evidence metadata.",P),
  tool("attach_evidence","Attach SHA-256 evidence metadata. Never upload raw data.",{**W,"criterion":S,"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"classification":{"type":"string","enum":["SYNTHETIC","REAL_AUTHORIZED"]}}),
  tool("submit_task","Submit a task with mapped evidence for independent review.",{**W,"task_id":S,"evidence_ids":{"type":"array","items":S}}),
+ tool("propose_plan","Submit a scoped draft transformation plan for customer approval.",{**W,"task_ids":{"type":"array","items":S,"minItems":1,"uniqueItems":True},"diagnosis_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}}),
+ tool("approve_plan","Customer owner approves an exact plan digest within active authorization.",{**W,"plan_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}}),
  tool("review_task","Independent reviewer accepts or requests changes. No certification.",{**W,"task_id":S,"decision":{"type":"string","enum":["ACCEPTED","CHANGES_REQUESTED"]},"review_reference":S})]
 
 class OAuthRequired(PermissionError): pass
