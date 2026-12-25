@@ -12,8 +12,8 @@ class UnifiedTest(unittest.TestCase):
     def call(self,name,args=None,auth=None):
         return rpc({"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":name,"arguments":args or {}}},auth)
     def test_catalog_and_opaque_grant(self):
-        self.assertEqual(len(TOOLS),20)
-        self.assertEqual(len({t["name"] for t in TOOLS}),20)
+        self.assertEqual(len(TOOLS),23)
+        self.assertEqual(len({t["name"] for t in TOOLS}),23)
         self.assertFalse(self.call("list_domains")["result"]["isError"])
         with patch("workbench.enterprise_tools.execute") as execute:
             for auth in [None,"Bearer "+("s"*64),"Basic something"]:
@@ -61,7 +61,7 @@ class TenantBoundaryTest(unittest.TestCase):
         cur.fetchone.return_value=None
         pid="11111111-1111-4111-8111-111111111111"
         with patch.dict(sys.modules,{"psycopg":psycopg,"psycopg.types":types,"psycopg.types.json":js}),patch("workbench.enterprise.connect",return_value=conn):
-            for op in ("get_project","attach_evidence","submit_task","review_task"):
+            for op in ("get_project","attach_evidence","submit_task","review_task","propose_plan","approve_plan"):
                 cur.reset_mock();cur.fetchone.return_value=None
                 with self.assertRaises(PermissionError):execute("nonmember",op,{"project_id":pid,"revision":0})
                 self.assertEqual(cur.execute.call_count,1)
@@ -71,3 +71,28 @@ class TenantBoundaryTest(unittest.TestCase):
             cur.reset_mock();cur.fetchone.return_value=None
             with self.assertRaises(PermissionError):execute("nonmember","create_project",{"tenant_id":pid,"title":"test"})
             self.assertEqual(cur.execute.call_count,1)
+
+class PlanDispatchTest(unittest.TestCase):
+    def test_plan_dispatch(self):
+        t=UnifiedTest()
+        for name,args in [("propose_plan",{"project_id":"p","revision":0,"task_ids":["STR-T01"],"diagnosis_sha256":"a"*64}),("approve_plan",{"project_id":"p","revision":1,"plan_sha256":"b"*64})]:
+            with patch("workbench.enterprise_tools.authenticate",return_value="verified"),patch("workbench.enterprise_tools.execute",return_value={}) as execute:
+                with self.assertRaises(OAuthRequired):t.call(name,args)
+                with patch.dict(os.environ,{"ENTERPRISE_OAUTH_ENABLED":"false"}):
+                    with self.assertRaises(OnboardingDisabled):t.call(name,args,"Bearer a.b.c")
+                execute.assert_not_called()
+                with patch.dict(os.environ,{"ENTERPRISE_OAUTH_ENABLED":"true"}):
+                    self.assertFalse(t.call(name,args,"Bearer a.b.c")["result"]["isError"])
+                    execute.assert_called_once_with("verified",name,args)
+                    self.assertTrue(t.call(name,{**args,"subject":"spoof"},"Bearer a.b.c")["result"]["isError"])
+
+class PublicDiagnosisTest(unittest.TestCase):
+    def test_method(self):
+        t=UnifiedTest()
+        r=t.call("get_diagnosis_method")["result"]
+        self.assertFalse(r["isError"])
+        v=json.loads(r["content"][0]["text"])
+        self.assertEqual(len(v["tasks"]),30)
+        self.assertEqual(len(v["criteria"]),20)
+        self.assertFalse(v["implementation_authorized"])
+        self.assertTrue(t.call("get_diagnosis_method",{"customer_data":"private"})["result"]["isError"])
